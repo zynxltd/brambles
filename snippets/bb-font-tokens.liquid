@@ -1,0 +1,14 @@
+{%- liquid
+  assign body_scale = settings.body_scale | default: 100 | at_least: 100 | at_most: 130
+  assign heading_scale = settings.heading_scale | default: 100 | at_least: 100 | at_most: 150
+  assign body_weight = settings.type_body_font.weight | default: 400
+-%}
+--font-body-family: {% if settings.type_body_font.family != blank %}{{ settings.type_body_font.family }}, {% endif %}{{ settings.type_body_font.fallback_families | default: 'system-ui, sans-serif' }};
+--font-body-style: {{ settings.type_body_font.style | default: 'normal' }};
+--font-body-weight: {{ body_weight }};
+--font-body-weight-bold: {{ body_weight | plus: 300 | at_most: 1000 }};
+--font-heading-family: {% if settings.type_header_font.family != blank %}{{ settings.type_header_font.family }}, {% endif %}{{ settings.type_header_font.fallback_families | default: 'Georgia, serif' }};
+--font-heading-style: {{ settings.type_header_font.style | default: 'normal' }};
+--font-heading-weight: {{ settings.type_header_font.weight | default: 500 }};
+--font-body-scale: {{ body_scale | divided_by: 100.0 }};
+--font-heading-scale: {{ heading_scale | times: 1.0 | divided_by: body_scale }};

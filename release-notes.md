@@ -1,3 +1,7 @@
+# 1.0.1
+
+- Default missing or zero typography settings, including on the password page, and retain a usable layout before a saved configuration is available.
+
 Dawn 15.4.1 introduces improvements for performance monitoring.
 
 ## Shopify Dawn licence
