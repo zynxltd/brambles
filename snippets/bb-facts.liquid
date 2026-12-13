@@ -17,4 +17,4 @@ assign tips = 'Patio styling|Container garden|Small spaces|Check the drainage be
 endcase
 assign facts = tips | split: '|'
 %}
-{% if tips != blank %}<div class="nursery-facts">{% for fact in facts limit:3 %}<span>{{ fact }}</span>{% endfor %}</div>{% unless compact %}<p class="nursery-tip">{{ facts.last }}</p>{% endunless %}{% endif %}
+{% if tips != blank %}{% unless care %}<div class="nursery-facts">{% for fact in facts limit:3 %}<span>{{ fact }}</span>{% endfor %}</div>{% endunless %}{% if care %}<p class="nursery-tip">{{ facts.last }}</p>{% endif %}{% endif %}

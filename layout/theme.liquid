@@ -16,10 +16,10 @@
     {%- endunless -%}
 
     <title>
-      {{ page_title }}
+      {% if request.page_type == 'index' %}Bramble &amp; Bloom | Plants, bulbs &amp; garden essentials{% elsif template.suffix contains 'bb-' %}{{ template.suffix | remove: 'bb-' | capitalize | escape }}{% else %}{{ page_title | replace: 'My Store 7', 'Bramble & Bloom' | escape }}{% endif %}
       {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
       {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+      {%- unless request.page_type == "index" or page_title contains shop.name %} &ndash; Bramble &amp; Bloom{% endunless -%}
     </title>
 
     {% if page_description %}

@@ -39,6 +39,16 @@
     {% endif %}
   </div>
 </header>
+{% if story_kind == 'offers' %}
+<section class="page-width nursery-deals">
+{% for plant in collections.all.products limit: 48 %}{% for opt in plant.variants %}
+{% if opt.available and opt.compare_at_price > opt.price %}
+<a class="nursery-deal" href="{{ opt.url }}">
+{% if plant.featured_image %}{{ plant.featured_image | image_url: width: 360 | image_tag: loading: 'lazy' }}{% else %}{% render 'bb-photo', key: plant.handle, label: plant.title %}{% endif %}
+<div><strong class="bb-kicker">SAVE {{ opt.compare_at_price | minus: opt.price | money }}</strong><h2>{{ plant.title | escape }}{% unless plant.has_only_default_variant %} · {{ opt.title | escape }}{% endunless %}</h2><p><s>{{ opt.compare_at_price | money }}</s> <b>{{ opt.price | money }}</b></p><span class="button">View offer →</span></div>
+</a>
+{% endif %}{% endfor %}{% endfor %}
+</section>{% endif %}
 {%- assign authored_body = page.content | default: section.settings.body -%}
 {% if authored_body != blank %}
   <div class="bb-content-prose page-width"><div class="rte">{{ authored_body }}</div></div>

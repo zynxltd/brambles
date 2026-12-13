@@ -202,7 +202,11 @@
               {%- when 'description' -%}
                 {%- if product.description != blank -%}
                   <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
-                    {{ product.description }}
+                    {% if product.vendor == 'Bramble & Bloom Demo' %}
+                      <h2 class="h3">In your garden</h2>{% render 'bb-facts', item: product, care: true %}
+                      <details class="nursery-help"><summary>Delivery &amp; order help</summary><p>Check delivery options for your postcode at checkout. For questions about a particular plant, include its name and pack size when you <a href="{{ routes.root_url }}pages/contact">contact us</a>.</p><a href="{% render 'bb-content-url', handle: 'delivery' %}">Read the delivery guide</a></details>
+                      <details class="nursery-help"><summary>What to do on arrival</summary><p>{% case product.handle %}{% when 'demo-apricot-cottage-tulip','demo-summer-border-dahlia' %}Unpack promptly. Keep dormant bulbs or tubers cool, dry and frost-free until planting. Follow the timing on your pack.{% when 'demo-cottage-planter' %}Check the pot and drainage before adding compost. Choose a level spot and lift the pot onto feet to help water drain.{% else %}Unwrap your plants, check the compost and water if dry. Let them settle in a sheltered spot before planting, following the instructions supplied.{% endcase %}</p></details>
+                    {% else %}{{ product.description }}{% endif %}
                   </div>
                 {%- endif -%}
               {%- when 'sku' -%}

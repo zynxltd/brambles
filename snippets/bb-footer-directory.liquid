@@ -1,4 +1,8 @@
 <nav class="bb-footer-directory page-width" aria-label="Store help and garden guides">
+  <div><h2 class="h4">Shop the garden</h2><ul class="list-unstyled">
+  {% assign picks = 'plants,flower-bulbs,perennials,grow-your-own,garden-essentials' | split: ',' %}
+  {% for pick in picks %}{% assign target = collections[pick] %}{% if target != blank %}<li><a href="{{ target.url }}">{{ target.title | escape }}</a></li>{% endif %}{% endfor %}
+  <li><a href="{{ routes.search_url }}">Search</a></li></ul></div>
   {% assign help_groups = 'Growing with us|about:About us,guides:Growing guides,seasonal:Seasonal edit;Customer help|contact:Contact,delivery:Delivery,faq:Frequently asked questions,guarantee:Plant guarantee' | split: ';' %}
   {% for group in help_groups %}
     {% assign group_parts = group | split: '|' %}

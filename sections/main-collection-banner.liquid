@@ -16,8 +16,23 @@
       <p class="bb-browse-kicker">Shop the garden</p>
       <h1 class="collection-hero__title">
         <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
-        {{- collection.title | escape -}}
+        {% if collection.handle == 'all' %}{% if collection.sort_by == 'created-descending' %}New arrivals{% else %}All plants &amp; garden essentials{% endif %}{% else %}{{ collection.title | escape }}{% endif %}
       </h1>
+      {% if collection.description == blank %}
+        {% capture intro %}{% case collection.handle %}
+        {% when 'flower-bulbs' %}Pair soft spring tulips with summer dahlias for two seasons of cut flowers.
+        {% when 'perennials' %}Build a border around repeating groups of colour, with upright salvia for height and movement.
+        {% when 'shrubs' %}Give a sheltered corner structure with long-lasting summer blooms.
+        {% when 'grow-your-own' %}Start small with a pot of strawberries by the kitchen door.
+        {% when 'garden-essentials' %}Make a home for your plants on a patio, balcony or doorstep.
+        {% when 'plants-for-shade' %}Make the most of morning light and shelter from strong afternoon sun.
+        {% when 'plants-for-sun' %}Choose flowers and fruit for the brightest part of your garden.
+        {% when 'plants-for-pots' %}Turn a few containers into a garden of flowers, foliage and fruit.
+        {% when 'plants-for-wildlife' %}Bring bees and other pollinators closer with a succession of flowers.
+        {% when 'plants' %}Find the right plant for a sunny border, a shady corner or a patio pot.
+        {% endcase %}{% endcapture %}
+        {% assign intro = intro | strip %}{% if intro != blank %}<p class="nursery-intro">{{ intro }}</p>{% endif %}
+      {% endif %}
 
       {%- if section.settings.show_collection_description and collection.description != blank -%}
         <div class="collection-hero__description rte">{{ collection.description }}</div>

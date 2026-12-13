@@ -5,9 +5,9 @@
       "settings": {
         "kicker": "THE GARDEN EDIT",
         "title": "Grow a garden you love.",
-        "copy": "<p>Find plants, bulbs and planting ideas for everything from a single pot to a whole border.</p>",
+        "copy": "<p>From a single patio pot to a border full of colour. Find the right plants for your space.</p>",
         "primary": "Shop plants",
-        "secondary": "Explore collections",
+        "secondary": "Shop by category",
         "color_scheme": "scheme-2"
       }
     },
@@ -37,7 +37,7 @@
           "type": "tile",
           "settings": {
             "title": "Grow your own",
-            "caption": "Grow something delicious",
+            "caption": "Patio fruit",
             "demo_photo": "edibles",
             "collection": "grow-your-own"
           }

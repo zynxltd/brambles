@@ -8,7 +8,7 @@ if(current)write('recent',[current,...recent].slice(0,8));
 const button=(label,cls,action)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.onclick=action;return b};
 const bar=document.createElement('div');bar.className='nursery-bar';
 const fav=button('','',()=>openPanel('saved')),find=button('Find my plants →','',()=>openPanel('find'));
-bar.append(find,fav);q('main').prepend(bar);
+bar.append(find,fav);if(!q('main cart-items'))q('main').prepend(bar);
 function sync(){
 fav.textContent='♡ My garden ('+saved.size+')';
 document.querySelectorAll('[data-save-plant]').forEach(b=>{const on=saved.has(b.dataset.savePlant);b.setAttribute('aria-pressed',on);b.textContent=on?'♥':'♡'})}

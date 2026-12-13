@@ -12,9 +12,9 @@ if (!customElements.get('bb-sticky-buy')) {
         sticky.disabled = primary.hasAttribute('disabled') || primary.getAttribute('aria-disabled') === 'true';
       };
       const updateVisibility = () => {
-        const { bottom } = primary.getBoundingClientRect();
+        const { bottom, top } = primary.getBoundingClientRect();
         if (bottom >= 0 && this.contains(document.activeElement)) return;
-        this.hidden = bottom >= 0;
+        this.hidden = bottom >= 0 && top < window.innerHeight;
       };
       this.observer = new IntersectionObserver(updateVisibility);
       this.observer.observe(primary);

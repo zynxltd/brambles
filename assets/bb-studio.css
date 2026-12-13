@@ -31,3 +31,24 @@ body:has(#nursery-dialog[open]){overflow:hidden}
 #nursery-recent{padding:24px 0 48px;border-top:1px solid #d9dfd3}
 @media(max-width:749px){.nursery-grid{grid-template-columns:repeat(2,1fr)}.nursery-grid .nursery-facts,.card-information .nursery-facts span+span{display:none}.nursery-heart{top:5px;right:5px}.nursery-bar{gap:6px}.nursery-bar button{font-size:13px}.product-card-wrapper .quick-add__submit{font-size:14px;padding:0 5px}}
 @media(prefers-reduced-motion:no-preference) and (hover:hover){.card__media .bb-photo{transition:transform .45s}.card:hover .bb-photo{transform:scale(1.045)}}
+body .bb-hero h1{max-width:12ch;font-size:clamp(5rem,4.85vw,8rem);letter-spacing:-.056em}
+body .bb-hero__text{padding:clamp(32px,4vw,66px) clamp(32px,4.2vw,74px)}
+body .bb-hero{min-height:clamp(445px,32vw,550px)}
+body .bb-hero .bb-actions{gap:10px}
+body .bb-hero .button{padding-inline:20px;letter-spacing:.03em}
+body .bb-hero .button:after,body .bb-hero .button:before{border-radius:8px}
+body .bb-hero .button{border-radius:8px}
+body .bb-footer-directory{grid-template-columns:repeat(3,1fr)}
+body .bb-product-info .product__title h1,body .collection-hero__title,.nursery-grid strong,.nursery h2,#nursery-title,.nursery-deal h2{font-family:Georgia,serif;letter-spacing:-.035em;color:#183d2f}
+.nursery-grid strong{font-weight:500;font-size:clamp(18px,1.6vw,25px)}
+.nursery-intro{font-size:1.6rem;margin:1rem auto 0;max-width:65ch;line-height:1.5}
+.bb-product-info .product-form__submit{font-weight:600;font-size:17px}
+.bb-product-info .nursery-facts{margin:10px 0}
+.bb-product-info .nursery-help{border-top:1px solid #d4ded2;padding:16px 0}
+.nursery-help summary{font-weight:600;display:flex;justify-content:space-between}
+.nursery-help summary:after{content:'+'}.nursery-help[open] summary:after{content:'−'}
+.nursery-help a{color:#244c32}
+.nursery-deal{display:grid;grid-template-columns:minmax(140px,320px) 1fr;align-items:center;gap:clamp(18px,5vw,65px);border:1px solid #dbe5d6;border-radius:18px;overflow:hidden;margin:3rem auto;text-decoration:none;color:#1e493b;max-width:900px}
+.nursery-deal img{width:100%;height:auto}.nursery-deal div{padding:20px 20px 20px 0}.nursery-deal h2{margin:6px 0}.nursery-deal b{color:#a23548;font-size:2.2rem;margin-left:8px}
+@media(min-width:990px){.bb-product-info.product__info-container>*+*{margin:1.1rem 0}.bb-product-info .product-form{margin:1rem 0}.bb-product-info .product__title h1{font-size:clamp(34px,3vw,52px)}.bb-product-info .price{font-size:2.3rem}}
+@media(max-width:749px){body .bb-hero{min-height:auto}body .bb-hero__text{padding:26px 20px}body .bb-hero h1{font-size:4.4rem}body .bb-hero .bb-actions{display:flex;flex-wrap:wrap;gap:8px;width:100%}body .bb-hero .button{flex:1 1 auto;min-width:0;padding-inline:10px;font-size:14px}body .bb-hero__description{margin:14px 0 18px}body .bb-footer-directory{grid-template-columns:1fr 1fr}body .bb-footer-directory>div:first-child{grid-column:1/-1}.nursery-deal{display:block}.nursery-deal div{padding:20px}.bb-product-info .product__title h1{font-size:3rem}.nursery-intro{font-size:14px}.bb-product-info .product-form{margin:1.5rem 0}.product-card-wrapper .card__heading{min-height:2.4em}}
