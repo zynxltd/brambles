@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "hero": {
+      "type": "bb-hero",
+      "settings": {
+        "title": "Our plant guarantee",
+        "kicker": "HELP WITH YOUR ORDER",
+        "copy": "<p>Find out what is covered and how to get help with a plant order.</p>",
+        "primary": "Browse plants",
+        "secondary": "",
+        "color_scheme": "scheme-2",
+        "title_is_h1": true
+      }
+    },
+    "main": {
+      "type": "bb-page-copy",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "main"
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "sections": {
+    "garden-hero": {
+      "type": "bb-hero",
+      "settings": {
+        "kicker": "THE GARDEN EDIT",
+        "title": "Grow a garden you love.",
+        "copy": "<p>Find plants, bulbs and planting ideas for everything from a single pot to a whole border.</p>",
+        "primary": "Shop plants",
+        "secondary": "Explore collections",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "discovery": {
+      "type": "bb-discovery",
+      "settings": {},
+      "blocks": {
+        "bulbs": {
+          "type": "tile",
+          "settings": {
+            "title": "Flower bulbs",
+            "caption": "Seasonal colour",
+            "demo_photo": "bulbs",
+            "collection": "bulbs"
+          }
+        },
+        "perennials": {
+          "type": "tile",
+          "settings": {
+            "title": "Perennials",
+            "caption": "Borders that come back",
+            "demo_photo": "perennials",
+            "collection": "perennials"
+          }
+        },
+        "edibles": {
+          "type": "tile",
+          "settings": {
+            "title": "Fruit & veg",
+            "caption": "Grow something delicious",
+            "demo_photo": "edibles",
+            "collection": "edibles"
+          }
+        },
+        "shrubs": {
+          "type": "tile",
+          "settings": {
+            "title": "Shrubs",
+            "caption": "Shape and structure",
+            "demo_photo": "shrubs",
+            "collection": "shrubs"
+          }
+        }
+      },
+      "block_order": [
+        "bulbs",
+        "perennials",
+        "edibles",
+        "shrubs"
+      ]
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Find your next favourite",
+        "description": "<p>Browse plants for pots, borders and everything in between.</p>",
+        "collection": "bestsellers",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "quick_add": "standard",
+        "image_ratio": "square",
+        "show_secondary_image": true,
+        "show_view_all": true,
+        "color_scheme": "scheme-1",
+        "padding_top": 28,
+        "padding_bottom": 48
+      }
+    },
+    "price-bands": {
+      "type": "bb-links",
+      "settings": {
+        "kicker": "THE GARDEN ON A BUDGET",
+        "heading": "Plant more for less",
+        "description": "Find colour for your garden at a price that suits you.",
+        "color_scheme": "scheme-3"
+      },
+      "blocks": {
+        "under-5": {
+          "type": "link",
+          "settings": {
+            "label": "Under £5",
+            "price_cap": 5
+          }
+        },
+        "under-10": {
+          "type": "link",
+          "settings": {
+            "label": "Under £10",
+            "price_cap": 10
+          }
+        },
+        "under-20": {
+          "type": "link",
+          "settings": {
+            "label": "Under £20",
+            "price_cap": 20
+          }
+        }
+      },
+      "block_order": [
+        "under-5",
+        "under-10",
+        "under-20"
+      ]
+    },
+    "browse": {
+      "type": "bb-links",
+      "settings": {
+        "kicker": "EXPLORE THE GARDEN",
+        "heading": "What are you growing?",
+        "description": "Make your next garden project a good one.",
+        "color_scheme": "scheme-2"
+      },
+      "blocks": {
+        "new": {
+          "type": "link",
+          "settings": {
+            "label": "New arrivals",
+            "collection": "new",
+            "sort_new": true
+          }
+        },
+        "offers": {
+          "type": "link",
+          "settings": {
+            "label": "Garden offers",
+            "collection": "sale",
+            "query": "sale"
+          }
+        },
+        "sun": {
+          "type": "link",
+          "settings": {
+            "label": "Plants for sun",
+            "collection": "plants-for-sun",
+            "query": "full sun"
+          }
+        },
+        "shade": {
+          "type": "link",
+          "settings": {
+            "label": "Plants for shade",
+            "collection": "plants-for-shade",
+            "query": "shade"
+          }
+        }
+      },
+      "block_order": [
+        "new",
+        "offers",
+        "sun",
+        "shade"
+      ]
+    },
+    "guides": {
+      "type": "bb-links",
+      "settings": {
+        "kicker": "THE GROWING GUIDE",
+        "heading": "Make the most of what you grow",
+        "description": "Planting advice, seasonal jobs and ideas for your next border.",
+        "color_scheme": "scheme-4"
+      },
+      "blocks": {
+        "guides": {
+          "type": "link",
+          "settings": {
+            "label": "Read the gardening guides",
+            "link": "/blogs/news"
+          }
+        },
+        "planting": {
+          "type": "link",
+          "settings": {
+            "label": "Browse ready-made combinations",
+            "collection": "planting-combinations",
+            "query": "planting combination"
+          }
+        }
+      },
+      "block_order": [
+        "guides",
+        "planting"
+      ]
+    }
+  },
+  "order": [
+    "garden-hero",
+    "discovery",
+    "featured",
+    "price-bands",
+    "browse",
+    "guides"
+  ]
+}

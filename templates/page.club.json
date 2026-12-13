@@ -1,0 +1,45 @@
+{
+  "sections": {
+    "hero": {
+      "type": "bb-hero",
+      "settings": {
+        "title": "The Garden Club",
+        "kicker": "FOR GARDEN LOVERS",
+        "copy": "<p>Find out how membership works, what is included and how to join.</p>",
+        "primary": "Explore plants",
+        "secondary": "",
+        "color_scheme": "scheme-2",
+        "title_is_h1": true
+      }
+    },
+    "main": {
+      "type": "bb-page-copy",
+      "settings": {}
+    },
+    "club-links": {
+      "type": "bb-links",
+      "settings": {
+        "heading": "Already a member?",
+        "kicker": "GARDEN CLUB",
+        "description": "Sign in to check your account. Membership benefits depend on the store’s terms."
+      },
+      "blocks": {
+        "account": {
+          "type": "link",
+          "settings": {
+            "label": "Sign in",
+            "account": true
+          }
+        }
+      },
+      "block_order": [
+        "account"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "main",
+    "club-links"
+  ]
+}

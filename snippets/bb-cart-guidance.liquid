@@ -1,0 +1,36 @@
+{%- liquid
+  assign later = 0
+  for item in cart.items
+    if item.variant.metafields.garden.dispatch_window.value != blank
+      assign later = later | plus: 1
+    endif
+  endfor
+-%}
+{% if later > 0 and later < cart.items.size and settings.bb_mixed_dispatch != blank %}
+  <p class="bb-cart-guide">{{ settings.bb_mixed_dispatch | escape }}</p>
+{% endif %}
+{% if settings.bb_cart_delivery != blank %}
+  <p class="bb-cart-guide">{{ settings.bb_cart_delivery | escape }}{% if shop.shipping_policy.url != blank %} <a class="link" href="{{ shop.shipping_policy.url }}">Delivery policy</a>{% endif %}</p>
+{% endif %}
+{%- assign threshold = settings.bb_delivery_threshold | times: 100 -%}
+{% if settings.bb_delivery_progress and threshold > 0 and cart.item_count > 0 and cart.currency.iso_code == 'GBP' and localization.country.iso_code == 'GB' %}
+  {%- assign exclude_cart = false -%}
+  {%- for item in cart.items -%}
+    {%- if item.requires_shipping == false or item.product.metafields.garden.delivery_excluded.value == true -%}
+      {%- assign exclude_cart = true -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {% unless exclude_cart %}
+    {%- assign subtotal_progress = cart.total_price | at_most: threshold -%}
+    {%- assign remainder = threshold | minus: subtotal_progress -%}
+    <div class="bb-cart-guide">
+      {% if remainder > 0 %}
+        <p>{{ remainder | money }} to the estimated standard-delivery offer threshold. Eligibility is confirmed at checkout.</p>
+      {% else %}
+        <p>Your basket meets the estimated standard-delivery threshold. Eligibility is confirmed at checkout.</p>
+      {% endif %}
+      <progress class="bb-delivery-meter" value="{{ subtotal_progress }}" max="{{ threshold }}" aria-label="Progress towards the estimated standard-delivery threshold"></progress>
+    </div>
+  {% endunless %}
+{% endif %}

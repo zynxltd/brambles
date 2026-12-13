@@ -1,0 +1,19 @@
+{%- assign garden = product.metafields.garden -%}
+{%- assign fields = 'supplied_as:What arrives,pot_size:Pot or bulb size,aspect:Light,hardiness:Hardiness,mature_height:Mature height,mature_spread:Mature spread,spacing:Plant spacing,planting_depth:Planting depth,wildlife:Wildlife' | split: ',' -%}
+{%- capture rows -%}
+  {%- for entry in fields -%}
+    {%- assign pair = entry | split: ':' -%}
+    {%- assign spec = garden[pair.first].value -%}
+    {%- if spec != blank -%}<div><dt>{{ pair.last | escape }}</dt><dd>{{ spec | escape }}</dd></div>{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{% if rows != blank or garden.planting_months.value != blank or garden.flowering_months.value != blank or garden.care.value != blank %}
+  <div class="bb-plant-details" {{ block.shopify_attributes }}>
+    <h3>Planting &amp; care</h3>
+    {% if rows != blank %}<dl>{{ rows }}</dl>{% endif %}
+    {%- assign months = 'Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec' | split: ',' -%}
+    {% if garden.planting_months.value != blank %}{% render 'bb-months', months: months, active: garden.planting_months.value, label: 'Planting time' %}{% endif %}
+    {% if garden.flowering_months.value != blank %}{% render 'bb-months', months: months, active: garden.flowering_months.value, label: 'Flowering time' %}{% endif %}
+    {% if garden.care.value != blank %}<div class="rte">{{ garden.care | metafield_tag }}</div>{% endif %}
+  </div>
+{% endif %}

@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "hero": {
+      "type": "bb-hero",
+      "settings": {
+        "title": "Good things to grow this season",
+        "kicker": "THE SEASONAL EDIT",
+        "copy": "<p>Discover new planting ideas for pots, beds and borders.</p>",
+        "primary": "Shop the edit",
+        "secondary": "",
+        "color_scheme": "scheme-2",
+        "title_is_h1": true
+      }
+    },
+    "main": {
+      "type": "bb-page-copy",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "main"
+  ]
+}

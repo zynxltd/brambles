@@ -1,0 +1,39 @@
+<section class="page-width bb-link-wrap" aria-labelledby="bb-links-{{ section.id }}">
+  <div class="bb-link-panel color-{{ section.settings.color_scheme }}">
+    <div>
+      {% if section.settings.kicker != blank %}<p class="bb-kicker">{{ section.settings.kicker | escape }}</p>{% endif %}
+      <h2 id="bb-links-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {% if section.settings.description != blank %}<p>{{ section.settings.description | escape }}</p>{% endif %}
+    </div>
+    <ul class="bb-link-list list-unstyled">
+      {% for block in section.blocks %}
+        {% liquid
+          assign amount = block.settings.price_cap | times: 1
+          assign default_link = routes.all_products_collection_url
+          if amount > 0
+            assign ceiling = amount | minus: 0.01 | round: 2
+            assign default_link = default_link | append: '?filter.v.price.lte=' | append: ceiling
+          elsif block.settings.collection != blank
+            assign default_link = block.settings.collection.url
+          elsif block.settings.query != blank
+            assign query = block.settings.query | url_encode
+            assign default_link = routes.search_url | append: '?type=product&q=' | append: query
+          elsif block.settings.account
+            assign default_link = routes.account_url
+          elsif block.settings.sort_new
+            assign default_link = default_link | append: '?sort_by=created-descending'
+          endif
+        %}
+        <li {{ block.shopify_attributes }}><a href="{{ block.settings.link | default: default_link }}" class="button button--secondary">{{ block.settings.label | escape }} {% render 'bb-arrow-icon' %}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% schema %}
+{
+ "name":"Garden shortcut links",
+ "settings":[{"type":"color_scheme","id":"color_scheme","label":"Colour scheme","default":"scheme-3"},{"type":"text","id":"kicker","label":"Eyebrow","default":"GOOD THINGS GROW HERE"},{"type":"text","id":"heading","label":"Heading","default":"Plant more for less"},{"type":"text","id":"description","label":"Description","default":"Find a little colour to suit your budget."}],
+ "blocks":[{"type":"link","name":"Shortcut","settings":[{"type":"text","id":"label","label":"Label","default":"Shop all plants"},{"type":"url","id":"link","label":"Link override"},{"type":"collection","id":"collection","label":"Collection"},{"type":"text","id":"query","label":"Fallback search term"},{"type":"checkbox","id":"account","label":"Link to customer account","default":false},{"type":"checkbox","id":"sort_new","label":"Fallback to newest products","default":false},{"type":"number","id":"price_cap","label":"Fallback upper price filter","info":"Set only for a Shopify storefront with Price filtering enabled. Otherwise supply a link to a curated collection."}]}],
+ "presets":[{"name":"Garden shortcut links","blocks":[{"type":"link"},{"type":"link"},{"type":"link"}]}]
+}
+{% endschema %}

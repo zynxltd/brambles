@@ -1,0 +1,16 @@
+{% if settings.bb_discount_entry and cart.item_count > 0 %}
+  <bb-discount data-url="{{ routes.cart_update_url }}.js" data-cart="{{ routes.cart_url }}">
+    <details class="bb-cart-code" hidden>
+      <summary>Have a discount code?</summary>
+      <form data-bb-discount-form>
+        <label for="bb-code-{{ context }}">Enter one code</label>
+        <div class="bb-cart-code__row">
+          <input id="bb-code-{{ context }}" name="discount" required maxlength="100" autocapitalize="characters">
+          <button type="submit" class="button button--secondary">Apply</button>
+        </div>
+        <p class="bb-cart-code__status" role="status">Applying a new code replaces any previously entered code. Automatic discounts follow the store’s rules.</p>
+      </form>
+    </details>
+    <noscript><p class="bb-cart-guide">Enter your discount code at checkout.</p></noscript>
+  </bb-discount>
+{% endif %}

@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "hero": {
+      "type": "bb-hero",
+      "settings": {
+        "title": "Frequently asked questions",
+        "kicker": "GARDEN HELP",
+        "copy": "<p>Find answers about plants, orders and getting in touch.</p>",
+        "primary": "Browse plants",
+        "secondary": "",
+        "color_scheme": "scheme-2",
+        "title_is_h1": true
+      }
+    },
+    "main": {
+      "type": "bb-page-copy",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "main"
+  ]
+}

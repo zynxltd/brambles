@@ -1,0 +1,6 @@
+<strong>{{ label | escape }}</strong>
+<ul class="bb-months list-unstyled" aria-label="{{ label | escape }}">
+  {% for month in months %}
+    <li{% if active contains month %} class="bb-in-season"{% endif %}>{{ month }}{% if active contains month %}<span class="visually-hidden">: in season</span>{% endif %}</li>
+  {% endfor %}
+</ul>

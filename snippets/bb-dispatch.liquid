@@ -1,0 +1,4 @@
+{%- assign window_text = variant.metafields.garden.dispatch_window.value -%}
+{%- if window_text != blank and variant.available or window_text != blank and cart_line -%}
+  <p class="bb-dispatch"><strong>Estimated dispatch:</strong> {{ window_text | escape }}</p>
+{%- endif -%}

@@ -1,0 +1,61 @@
+<section class="bb-discovery page-width" aria-labelledby="bb-discovery-{{ section.id }}">
+  <header class="bb-section-heading">
+    <div>
+      {% if section.settings.kicker != blank %}<p class="bb-kicker">{{ section.settings.kicker | escape }}</p>{% endif %}
+      <h2 id="bb-discovery-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    </div>
+    {% if section.settings.link_text != blank %}
+      <a class="link underlined-link" href="{{ section.settings.link | default: routes.collections_url }}">{{ section.settings.link_text | escape }} {% render 'bb-arrow-icon' %}</a>
+    {% endif %}
+  </header>
+  <ul class="bb-tiles list-unstyled">
+    {% for block in section.blocks %}
+      {% liquid
+        assign tile_url = block.settings.url | default: block.settings.collection.url
+        if tile_url == blank
+          assign tile_term = block.settings.title | url_encode
+          assign tile_url = routes.search_url | append: '?type=product&q=' | append: tile_term
+        endif
+        assign tile_image = block.settings.image | default: block.settings.collection.featured_image
+        assign tile_title = block.settings.title | default: block.settings.collection.title
+        assign tile_asset = 'bb-' | append: block.settings.demo_photo | append: '.webp'
+      %}
+      <li {{ block.shopify_attributes }}>
+        <a href="{{ tile_url }}" class="bb-tile">
+          <div class="bb-tile__media">
+            {% if tile_image != blank %}
+              {{ tile_image | image_url: width: 840 | image_tag: widths: '220,360,560,840', sizes: '(min-width: 990px) 24vw, 48vw', loading: 'lazy', alt: '' }}
+            {% else %}
+              <img src="{{ tile_asset | asset_url }}" alt="" width="600" height="400" loading="lazy">
+            {% endif %}
+          </div>
+          <div class="bb-tile__body">
+            <span><strong>{{ tile_title | escape }}</strong>{% if block.settings.caption != blank %}<small>{{ block.settings.caption | escape }}</small>{% endif %}</span>
+            <span class="bb-arrow">{% render 'bb-arrow-icon' %}</span>
+          </div>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% schema %}
+{
+ "name":"Garden discovery cards",
+ "max_blocks":8,
+ "settings":[
+ {"type":"text","id":"kicker","label":"Eyebrow","default":"FIND YOUR NEXT FAVOURITE"},
+ {"type":"text","id":"heading","label":"Heading","default":"Shop by category"},
+ {"type":"text","id":"link_text","label":"All collections label","default":"View all collections"},
+ {"type":"url","id":"link","label":"All collections link"}
+ ],
+ "blocks":[{"type":"tile","name":"Discovery card","settings":[
+ {"type":"text","id":"title","label":"Title","default":"Explore plants"},
+ {"type":"text","id":"caption","label":"Description"},
+ {"type":"collection","id":"collection","label":"Collection"},
+ {"type":"image_picker","id":"image","label":"Photo override"},
+ {"type":"url","id":"url","label":"Link override"},
+ {"type":"select","id":"demo_photo","label":"Demo photo","default":"bulbs","options":[{"value":"bulbs","label":"Tulips"},{"value":"perennials","label":"Perennial border"},{"value":"edibles","label":"Strawberries"},{"value":"shrubs","label":"Hydrangeas"}]}
+ ]}],
+ "presets":[{"name":"Garden discovery cards","blocks":[{"type":"tile"},{"type":"tile"},{"type":"tile"},{"type":"tile"}]}]
+}
+{% endschema %}
