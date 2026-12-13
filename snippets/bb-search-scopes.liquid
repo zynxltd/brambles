@@ -2,7 +2,7 @@
   assign effective_types = search.types | join: ','
   assign encoded_term = search.terms | url_encode
   assign scope_base = routes.search_url | append: '?q=' | append: encoded_term | append: '&options%5Bprefix%5D=last'
-  assign scopes = 'all:Everything,product:Plants & products,article:Garden guides,page:Information pages' | split: ','
+  assign scopes = 'all:Everything,product:Plants & products' | split: ','
 -%}
 <nav class="bb-search-tabs" aria-label="Search result type">
   {%- for option in scopes -%}
@@ -26,4 +26,6 @@
     -%}
     <a href="{{ scope_url | escape }}"{% if current %} aria-current="page"{% endif %}>{{ option_label | escape }}</a>
   {%- endfor -%}
+  <a href="{% render 'bb-content-url', handle: 'guides' %}">Growing guides</a>
+  <a href="{% render 'bb-content-url', handle: 'faq' %}">Help &amp; FAQs</a>
 </nav>

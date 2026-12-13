@@ -1,0 +1,22 @@
+{% liquid
+ assign contents = cart.items | map: 'product_id'
+ assign first_item = cart.items.first.product.handle
+ assign choices = 'demo-cottage-planter,demo-woodland-salvia,demo-border-companion-mix'
+ case first_item
+ when 'demo-cottage-planter'
+ assign choices = 'demo-patio-strawberry,demo-apricot-cottage-tulip,demo-blush-hydrangea'
+ when 'demo-woodland-salvia','demo-border-companion-mix','demo-summer-border-dahlia'
+ assign choices = 'demo-border-companion-mix,demo-woodland-salvia,demo-summer-border-dahlia'
+ endcase
+ assign picks = choices | split: ','
+%}
+{% for key in picks %}
+ {% assign extra = all_products[key] %}
+ {% if extra == blank or contents contains extra.id or extra.available == false %}{% continue %}{% endif %}
+ <a class="nursery-pair" href="{{ extra.url }}">
+ {% if extra.featured_image %}{{ extra.featured_image | image_url: width: 220 | image_tag: loading:'lazy' }}{% else %}{% render 'bb-photo', key: key, label: extra.title %}{% endif %}
+ <div><span class="bb-kicker">Pairs well with your pick</span><strong>{{ extra.title | escape }}</strong>{% if extra.price_varies %}From {% endif %}{{ extra.price | money }}</div>
+ <span class="nursery-more">View →</span>
+ </a>
+ {% break %}
+{% endfor %}
