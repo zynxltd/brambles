@@ -1,0 +1,25 @@
+planting-plans{display:block;padding-block:clamp(30px,4vw,58px);scroll-margin-top:160px;color:#183e32}
+planting-plans [hidden]{display:none!important}
+planting-plans h2,.plan-body h3{font:normal clamp(32px,3.4vw,54px)/1.08 Georgia,serif;letter-spacing:-.04em;color:inherit;margin:0}
+.plan-options{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.plan-options button{border:1px solid #b9c9bb;border-radius:30px;padding:10px 18px;background:white;color:inherit;font:inherit;cursor:pointer}
+.plan-options [aria-pressed=true]{background:#184536;color:white;border-color:#184536}
+.plan-panel{display:grid;grid-template-columns:42% 1fr;border-radius:18px;overflow:hidden;background:#f6f5ec}
+.plan-cover{position:relative;overflow:hidden}
+.plan-cover .bb-photo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:auto;width:100%;min-width:500px}
+.plan-body{padding:clamp(22px,3vw,46px);align-self:center}
+.plan-body h3{font-size:clamp(27px,2.4vw,39px)}
+.plan-body p{line-height:1.55;max-width:60ch}
+.plan-line,.plan-line a,.plan-buy{display:flex;align-items:center;gap:12px}
+.plan-line{padding:12px 0;border-top:1px solid #d8ddcd}
+.plan-line input{width:20px;height:20px;accent-color:#174333;flex:none;cursor:pointer}
+.plan-line a{flex:1;color:inherit;line-height:1.25;text-decoration:none;font-weight:600}
+.plan-line a:hover{text-decoration:underline}
+.plan-line .bb-photo,.plan-line img{width:52px;height:52px;object-fit:cover;border-radius:7px;flex:none}
+.plan-line select{font:inherit;border-radius:6px;background:white;border:1px solid #bacabb;padding:6px;color:inherit}
+.plan-buy{justify-content:space-between;border-top:1px solid #d8ddcd;padding-top:18px}
+.plan-buy output{display:block;font:26px Georgia,serif}
+.plan-buy button{padding-inline:18px;letter-spacing:0}
+.plan-message:not(:empty){margin-top:12px}
+@media(max-width:989px){.plan-panel{grid-template-columns:1fr}.plan-cover{height:230px}.plan-cover .bb-photo{min-width:0}}
+@media(max-width:600px){.plan-cover{height:178px}.plan-options{gap:5px;margin:16px 0}.plan-options button{font-size:13px;padding:10px 9px}.plan-body{padding:17px}.plan-line,.plan-line a{gap:8px}.plan-line input{margin:0}.plan-line .bb-photo,.plan-line img{width:40px;height:40px}.plan-line{flex-wrap:wrap}.plan-line select{order:4;margin-left:76px;font-size:14px}.plan-buy button{padding-inline:12px;font-size:14px}.plan-buy small{white-space:nowrap}}.plan-cover{container-type:size}.plan-cover .bb-photo{width:max(100cqw,100cqh);min-width:100%}

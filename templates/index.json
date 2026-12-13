@@ -205,12 +205,17 @@
         "demo_photo": "perennials",
         "color_scheme": "scheme-2"
       }
+    },
+    "planner": {
+      "type": "garden-plans",
+      "settings": {}
     }
   },
   "order": [
     "garden-hero",
     "discovery",
     "featured",
+    "planner",
     "price-bands",
     "browse",
     "planting-edit",

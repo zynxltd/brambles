@@ -23,7 +23,7 @@ if(current)write('recent',[current,...recent].slice(0,8));
 const button=(label,cls,action)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.onclick=action;return b};
 const bar=document.createElement('div');bar.className='nursery-bar';
 const fav=button('','',()=>openPanel('saved')),find=button('Find my plants →','',()=>openPanel('find'));
-bar.append(find,fav);if(!q('main cart-items'))q('main').prepend(bar);else bar.hidden=true;
+bar.append(find,fav);if(q('#garden-plans')&&matchMedia('(min-width:750px)').matches)bar.append(button('Planting plans', '',()=>q('#garden-plans').scrollIntoView({block:'start'})));if(!q('main cart-items'))q('main').prepend(bar);else bar.hidden=true;
 function sync(){
 fav.textContent='♡ My garden ('+saved.size+')';
 document.querySelectorAll('[data-save-plant]').forEach(b=>{const on=saved.has(b.dataset.savePlant);b.setAttribute('aria-pressed',on);b.textContent=on?'♥':'♡'})}
@@ -34,6 +34,28 @@ b.dataset.savePlant=key;b.setAttribute('aria-label','Save '+label.trim()+' to My
 function fill(container,items){container.replaceChildren();for(const a of items){const copy=a.cloneNode(true);container.append(copy);heart(copy,copy.dataset.key,q('strong',copy).textContent)}sync()}
 const recentItems=recent.map(k=>entries.find(p=>p.dataset.key===k)).filter(Boolean).slice(0,4);
 if(recentItems.length){q('#nursery-recent').hidden=false;fill(q('#nursery-recent .nursery-grid'),recentItems)}
+const toggle=q('#garden-toggle'),comparison=q('#garden-comparison'),grid=q('.nursery-grid',dialog);
+function compare(items){
+toggle.hidden=mode!=='saved'||items.length<2;
+comparison.hidden=true;grid.hidden=false;toggle.textContent='Compare saved items';
+toggle.onclick=()=>{
+if(comparison.hidden){
+const table=document.createElement('table');
+const rows=['Plant or item','Price','Position','Season or use','Best for','Care notes'];
+rows.forEach((label,i)=>{
+const tr=table.insertRow(),th=document.createElement('th');th.scope='row';th.textContent=label;tr.append(th);
+for(const item of items){
+const td=tr.insertCell(),link=q('a',item);
+if(i===0){let a=link.cloneNode(true);for(const n of [...a.childNodes])if(n.nodeType===3)n.remove();td.append(a)}
+else if(i===1)td.textContent=link.textContent.replace(q('strong',link).textContent,'').trim();
+else if(i===5)td.textContent=q('.nursery-tip',item)?.textContent||'See product details';
+else td.textContent=item.querySelectorAll('.nursery-facts span')[i-2]?.textContent||'—'
+}});
+comparison.replaceChildren(table);
+}
+grid.hidden=!grid.hidden;comparison.hidden=!grid.hidden;toggle.textContent=grid.hidden?'Back to saved items':'Compare saved items'
+}
+}
 function render(){
 const space=q('#nursery-space').value,light=q('#nursery-light').value,limit=Number(q('#nursery-budget').value);
 const items=entries.filter(a=>{const k=a.dataset.key;
@@ -41,7 +63,7 @@ if(mode==='saved')return saved.has(k);
 if(!/demo-/.test(k)||k.includes('planter'))return false;
 return (!limit||Number(a.dataset.price)<limit)&&(light==='all'||(light==='shade')===k.includes('hydrangea'))&&(space==='all'||(space==='pots'?!/mix|dahlia/.test(k):!k.includes('strawberry')))});
 q('#nursery-count').textContent=items.length?(items.length===1?'1 choice':items.length+' choices'):(mode==='saved'?'Tap the heart on a plant to save it on this device.':'No matches yet. Try a wider budget or change the light level.');
-fill(q('.nursery-grid',dialog),items)}
+compare(items);fill(grid,items)}
 function openPanel(value){mode=value;controls.hidden=mode!=='find';q('#nursery-title').textContent=mode==='find'?'Find a plant for your space':'My garden';render();dialog.showModal()}
 controls.onchange=render;
 function decorate(){

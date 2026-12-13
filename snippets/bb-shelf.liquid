@@ -19,5 +19,15 @@
 <div id="nursery-controls" hidden><label>Where will it grow?<select id="nursery-space"><option value="all">Anywhere</option><option value="pots">In pots</option><option value="borders">In a border</option></select></label>
 <label>How much light?<select id="nursery-light"><option value="all">Any light</option><option value="sun">Full sun</option><option value="shade">Partial shade</option></select></label>
 <label>Budget per item<select id="nursery-budget"><option value="0">Any budget</option><option value="500">Under £5</option><option value="1000">Under £10</option><option value="2000">Under £20</option></select></label></div>
-<p id="nursery-count" aria-live="polite"></p><div class="nursery-grid"></div></dialog>
+<p id="nursery-count" aria-live="polite"></p><button type="button" id="garden-toggle" hidden>Compare saved items</button>
+<div id="garden-comparison" hidden></div><div class="nursery-grid"></div></dialog>
+<style>
+#garden-toggle{background:#edf3e8;color:#204738;font:inherit;border:1px solid #aac1a9;border-radius:26px;padding:8px 17px;cursor:pointer;margin:0 0 20px}
+#garden-comparison{overflow:auto;max-height:56vh}
+#garden-comparison table{border-collapse:collapse;width:100%;box-shadow:none;text-align:left;font-size:15px}
+#garden-comparison td,#garden-comparison th{min-width:155px;padding:12px;border:1px solid #dbe4d7;vertical-align:top;line-height:1.45}
+#garden-comparison th{position:sticky;left:0;background:#f1f4e9;min-width:90px;width:105px;color:#1e4935}
+#garden-comparison a{color:inherit;font-weight:600}#garden-comparison .bb-photo,#garden-comparison img{width:76px;height:76px;object-fit:cover;display:block;border-radius:8px;margin-bottom:9px}
+#nursery-dialog .nursery-grid[hidden]{display:none}
+</style>
 {% endif %}

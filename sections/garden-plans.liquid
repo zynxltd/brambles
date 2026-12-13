@@ -1,0 +1,28 @@
+{{ 'planting.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'planting.js' | asset_url }}" defer></script>
+{% assign plans = 'Sunny border|A border in plum and coral|Repeat the purple salvia along the front. Set the taller dahlias behind it, with the companion mix filling the gaps.|demo-woodland-salvia,demo-summer-border-dahlia,demo-border-companion-mix|border;Patio fruit|Strawberries by the kitchen door|Give your strawberries a sunny spot close to the kitchen. Check the pot drains freely and keep the crown just above the compost.|demo-patio-strawberry,demo-cottage-planter|plants-for-pots;Spring to summer|Colour across two seasons|Start with apricot tulips in autumn. After the last spring frost, plant dahlias alongside them to take over as the tulips fade.|demo-apricot-cottage-tulip,demo-summer-border-dahlia|flower-bulbs' | split: ';' %}
+<planting-plans class="page-width" id="garden-plans" data-currency="{{ cart.currency.iso_code | default: shop.currency }}" data-cart="{{ routes.cart_url }}" data-add="{{ routes.cart_add_url }}.js">
+<p class="bb-kicker">PLANTING RECIPES</p>
+<h2>{{ section.settings.heading | escape }}</h2>
+<div class="plan-options" hidden>{% for plan in plans %}<button type="button" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ plan | split: '|' | first }}</button>{% endfor %}</div>
+{% for plan in plans %}
+{% assign fields = plan | split: '|' %}{% assign keys = fields[3] | split: ',' %}
+<section class="plan-panel">
+<div class="plan-cover">{% render 'bb-photo', key: fields[4], label: fields[1] %}</div>
+<div class="plan-body"><h3>{{ fields[1] }}</h3><p>{{ fields[2] }}</p>
+{% for key in keys %}
+{% assign plant = all_products[key] %}{% if plant == blank %}{% continue %}{% endif %}
+<div class="plan-line">
+<input type="checkbox" aria-label="Include {{ plant.title | escape }}" {% if plant.available %}checked{% else %}disabled{% endif %}>
+<a href="{{ plant.url }}">{% if plant.featured_image %}{{ plant.featured_image | image_url: width: 144 | image_tag: loading: 'lazy' }}{% else %}{% render 'bb-photo', key: key, label: plant.title %}{% endif %}<span>{{ plant.title | escape }}</span></a>
+{% if plant.available %}<select aria-label="Choose {{ plant.title | escape }}" {% if plant.has_only_default_variant %}hidden{% endif %}>{% for v in plant.variants %}{% if v.available %}<option value="{{ v.id }}" data-cost="{{ v.price }}">{{ v.title | escape }}</option>{% endif %}{% endfor %}</select>
+<strong>{{ plant.first_available_variant.price | money }}</strong>{% else %}<small>Sold out</small>{% endif %}
+</div>
+{% endfor %}
+<div class="plan-buy" hidden><div><small>Selected total</small><output aria-live="polite"></output></div><button type="button" class="button">Add selection to basket</button></div>
+<div class="plan-message" role="status"></div>
+</div></section>
+{% endfor %}</planting-plans>
+{% schema %}
+{"name":"Planting recipes","settings":[{"type":"text","id":"heading","label":"Heading","default":"Plan your next planting project"}],"presets":[{"name":"Planting recipes"}]}
+{% endschema %}
