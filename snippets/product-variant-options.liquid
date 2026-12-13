@@ -96,6 +96,9 @@
     >
     <label for="{{ input_id }}">
       {{ value -}}
+      {% if product.handle == 'demo-apricot-cottage-tulip' and value.variant %}
+        <span class="pg-pack">{{ value.variant.price | money }}{% if value.variant.compare_at_price > value.variant.price %}<em>Save {{ value.variant.compare_at_price | minus: value.variant.price | money_without_trailing_zeros }}</em>{% endif %}</span>
+      {% endif %}
       {{ label_unavailable }}
     </label>
   {%- elsif picker_type == 'dropdown' or picker_type == 'swatch_dropdown' -%}

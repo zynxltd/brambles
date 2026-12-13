@@ -1,0 +1,33 @@
+{% liquid
+case product.handle
+when 'demo-apricot-cottage-tulip'
+ assign copy = 'Soft peach petals bring warmth to a spring border. Plant in loose groups among emerging perennials, or fill a generous pot to enjoy the flowers at eye level.'
+ assign season = 'Plant in autumn|Flowers in spring|Let foliage die back naturally'
+when 'demo-blush-hydrangea'
+ assign copy = 'Rounded heads of soft pink flowers stand out against broad green leaves. Use one as a focal point in a sheltered corner, with smaller plants around its base.'
+ assign season = 'Plant in spring or autumn|Flowers in summer|Mulch in spring'
+when 'demo-woodland-salvia'
+ assign copy = 'Upright violet spikes add a strong vertical line among softer, rounded flowers. Repeat small groups along a sunny path where you can watch visiting bees.'
+ assign season = 'Plant in spring or autumn|Flowers in summer|Trim after the first flush'
+when 'demo-border-companion-mix'
+ assign copy = 'A relaxed mix for filling the gaps between established plants. Repeat a little of the mix at intervals to draw the eye along the border.'
+ assign season = 'Follow the pack for planting dates|Choose a sunny position|Leave some seed heads for winter'
+when 'demo-cottage-planter'
+ assign copy = 'The warm clay tones and rolled rim make a simple frame for bright flowers or trailing strawberries. Group with smaller pots to give a doorstep or patio more depth.'
+ assign season = 'Choose a level base|Check drainage before filling|Raise on pot feet in wet weather'
+when 'demo-patio-strawberry'
+ assign copy = 'Grow your own strawberries within easy reach of the kitchen. A sunny container lets the fruit hang over the edge and keeps ripening berries off the soil.'
+ assign season = 'Plant in spring|Harvest in summer|Water at the base'
+when 'demo-summer-border-dahlia'
+ assign copy = 'Layers of coral petals give this dahlia a generous, rounded shape. Pair it with violet salvia for contrast, and cut a few stems for a vase as summer turns to autumn.'
+ assign season = 'Plant outside after frost|Flowers from summer into autumn|Protect tubers from frost'
+endcase
+assign steps = season | split: '|'
+%}
+<div class="plant-folds">
+<details open><summary>Description</summary><p>{{ copy }}</p></details>
+<details><summary>What’s included</summary><div id="PlantContents-{{ section.id }}">{% assign choice = product.selected_or_first_available_variant %}<strong>{{ product.title | escape }}</strong>{% unless product.has_only_default_variant %} · {{ choice.title | escape }}{% endunless %}<p>One selected unit per quantity added. Photographs show styling ideas and may show mature plants. Other plants and accessories are sold separately.</p>{% if choice.sku != blank %}<small>Item code {{ choice.sku | escape }}</small>{% endif %}</div></details>
+<details><summary>{% if product.handle == 'demo-cottage-planter' %}Using your planter{% else %}Planting &amp; care{% endif %}</summary><ul>{% for step in steps %}<li>{{ step }}</li>{% endfor %}</ul>{% render 'bb-facts',item:product,care:true %}<a href="{% render 'bb-content-url',handle:'guides' %}">Explore growing guides →</a></details>
+<details><summary>Delivery &amp; returns</summary><p>Delivery options and costs depend on your address. Check the delivery guide before ordering. For a return or a problem on arrival, contact us with your order number and details of the item.</p><a href="{% render 'bb-content-url',handle:'delivery' %}">Delivery guide</a> · <a href="{{ routes.root_url }}pages/contact">Contact us</a></details>
+<details><summary>Frequently asked questions</summary><strong>Will my item look exactly like the photo?</strong><p>These images illustrate the intended look. Plant size, foliage and flowers vary with the season.</p><strong>Can I save this for later?</strong><p>Use the heart on the photograph to save it to My garden on this device. Save two items to compare them.</p></details>
+</div>

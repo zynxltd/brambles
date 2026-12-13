@@ -1,0 +1,36 @@
+{% liquid
+  case product.handle
+    when 'demo-apricot-cottage-tulip'
+      assign offsets = '0% 0%|33.333% 0%|66.667% 100%'
+    when 'demo-blush-hydrangea'
+      assign offsets = '66.667% 0%|100% 0%'
+    when 'demo-border-companion-mix'
+      assign offsets = '0% 33.333%|33.333% 33.333%'
+    when 'demo-cottage-planter'
+      assign offsets = '66.667% 33.333%|100% 33.333%'
+    when 'demo-patio-strawberry'
+      assign offsets = '0% 66.667%|33.333% 66.667%'
+    when 'demo-summer-border-dahlia'
+      assign offsets = '66.667% 66.667%|100% 66.667%'
+    when 'demo-woodland-salvia'
+      assign offsets = '0% 100%|33.333% 100%'
+  endcase
+  assign coords = offsets | prepend: 'main|' | split: '|'
+  assign titles = 'Main view|Close-up|In the garden|Bulbs before planting' | split: '|'
+  assign choice = product.selected_or_first_available_variant
+%}
+<plant-gallery class="bb-pdp-photo" aria-label="Product photographs">
+<div class="pg-stage">
+{% for coord in coords %}
+{% capture photo %}{% if forloop.first %}{% render 'bb-photo',key:product.handle,label:product.title %}{% else %}<span class="pg-extra" style="background-image:url({{ 'plant-views.webp' | asset_url }});background-position:{{ coord }}" role="img" aria-label="{{ product.title | escape }} – {{ titles[forloop.index0] }}"></span>{% endif %}{% endcapture %}
+<button type="button" data-slide aria-label="Enlarge {{ titles[forloop.index0] }}" {% unless forloop.first %}hidden{% endunless %}>{{ photo }}</button>
+{% capture thumbs %}{{ thumbs }}<button type="button" data-thumb aria-label="{{ titles[forloop.index0] }}" aria-pressed="{{ forloop.first }}">{{ photo }}</button>{% endcapture %}
+{% endfor %}
+<div id="PlantSaving-{{ section.id }}" aria-live="polite">{% if choice.compare_at_price > choice.price and choice.available %}<div class="pg-save">SAVE<strong>{{ choice.compare_at_price | minus: choice.price | money_without_trailing_zeros }}</strong></div>{% endif %}</div>
+<button type="button" data-step="-1" aria-label="Previous photograph">‹</button><button type="button" data-step="1" aria-label="Next photograph">›</button>
+<span class="pg-count" aria-live="polite">1 / {{ coords.size }}</span><button type="button" data-expand aria-label="Enlarge photograph">⤢</button>
+</div>
+<div class="pg-thumbs">{{ thumbs }}</div>
+<small>Illustrative photography · Demo product</small>
+<dialog aria-label="{{ product.title | escape }} gallery"><form method="dialog"><button aria-label="Close gallery">×</button></form><div class="pg-large"></div><button type="button" data-step="-1" aria-label="Previous photograph">‹</button><button type="button" data-step="1" aria-label="Next photograph">›</button></dialog>
+</plant-gallery>

@@ -1,0 +1,35 @@
+plant-gallery.bb-pdp-photo{display:grid;grid-template-columns:14% minmax(0,1fr);gap:12px;position:sticky;top:16px;align-items:start}
+plant-gallery [hidden]{display:none!important}
+plant-gallery button:not(.nursery-heart){display:block;border:0;padding:0;background:white;color:#193e30;cursor:pointer;font:inherit}
+.pg-stage{grid-column:2;grid-row:1;position:relative;overflow:hidden;border-radius:18px;aspect-ratio:1;width:100%}
+.pg-stage [data-slide]{width:100%;cursor:zoom-in!important}
+.pg-extra{display:block;width:100%;aspect-ratio:1;background-size:405% 405%;background-repeat:no-repeat}
+.pg-thumbs{grid-column:1;grid-row:1;display:grid;gap:10px}
+.pg-thumbs button{border-radius:11px;overflow:hidden;outline-offset:2px;aspect-ratio:1}
+.pg-thumbs [aria-pressed=true]{outline:2px solid #265538}
+plant-gallery>small{grid-column:2;font-size:12px}
+plant-gallery button[data-step],plant-gallery button[data-expand],plant-gallery dialog button{position:absolute;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 12px #15261226;font:26px/1 Georgia,serif}
+plant-gallery button[data-step]{top:50%;transform:translateY(-50%);font-size:32px}
+plant-gallery [data-step="-1"]{left:12px}plant-gallery [data-step="1"]{right:12px}
+plant-gallery [data-expand]{bottom:14px;right:14px}.pg-count{position:absolute;bottom:14px;left:14px;border-radius:20px;background:#122b21c9;color:white;font:14px system-ui;padding:5px 13px}
+.pg-save{position:absolute;top:16px;left:16px;background:#982c44;color:white;display:grid;align-content:center;text-align:center;line-height:1;gap:4px;width:clamp(64px,6vw,94px);aspect-ratio:1;border-radius:50%;font-size:13px;letter-spacing:.1em;font-weight:700;pointer-events:none}
+.pg-save strong{font:700 clamp(23px,2.1vw,34px)/1 Georgia,serif;letter-spacing:-.04em}
+plant-gallery dialog{width:min(88dvh,94vw,950px);padding:0;overflow:hidden;border:0;border-radius:14px}
+plant-gallery dialog::backdrop{background:#071912df}
+plant-gallery dialog form button{top:12px;right:12px;z-index:1}
+body:has(plant-gallery dialog[open]){overflow:hidden}
+.plant-club{display:flex;align-items:center;gap:14px;background:#f5f1e3;color:#193f33;border-radius:14px;padding:16px;margin:16px 0}
+.club-seal{border:1px solid #b9a375;outline:1px solid #b9a375;outline-offset:3px;border-radius:50%;width:48px;height:48px;display:flex;justify-content:center;align-items:center;font:17px Georgia,serif;flex:none;background:#1c4233;color:#fff6cf}
+.club-seal span{font-style:italic;font-size:12px}.plant-club strong{font:22px Georgia,serif}.plant-club p{margin:3px 0 0;font-size:14px;line-height:1.35}
+.plant-club a,.plant-folds a{color:inherit;text-underline-offset:3px}.club-link{margin-left:auto;white-space:nowrap;font-size:14px;font-weight:600}
+.plant-folds details{border-top:1px solid #d6dfd6;padding:0 0 16px}
+.plant-folds details:not([open]){padding:0}
+.plant-folds summary{display:flex;justify-content:space-between;align-items:center;padding:17px 0;color:#173e30;font:21px Georgia,serif}
+.plant-folds summary:after{content:'+'}.plant-folds details[open] summary:after{content:'−'}.plant-folds details p{margin:0 0 12px;line-height:1.6}
+.plant-folds details:last-child{border-bottom:1px solid #d6dfd6}
+.bb-product-info .product-form__buttons{max-width:none}
+.bb-product-info fieldset:has(.pg-pack) {display:flex;gap:10px;max-width:100%}
+.bb-product-info fieldset:has(.pg-pack) input[type=radio]+label{display:flex;flex-direction:column;align-items:start;flex:1;border-radius:10px;padding:12px;margin:5px 0;color:#173e30;background:#fff;font-weight:600;letter-spacing:0;border:1px solid #b3c4b9;line-height:1.3}
+.bb-product-info fieldset:has(.pg-pack) input[type=radio]:checked+label{border-color:#24523c;box-shadow:inset 0 0 0 1px #24523c;background:#eff5ec}
+.pg-pack{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}.pg-pack em{font:600 12px system-ui;color:#952940}
+@media(max-width:749px){plant-gallery.bb-pdp-photo{display:flex;flex-direction:column;gap:9px;position:relative;top:auto}.pg-thumbs{display:flex;gap:9px}.pg-thumbs button{width:clamp(56px,16vw,80px)}plant-gallery>small{align-self:center}.plant-club{display:grid;grid-template-columns:48px 1fr;gap:8px 14px}.club-link{grid-column:2;margin:0}.club-seal{grid-row:1/3}.pg-save{top:10px;left:10px}.bb-product-info .product__title h1{margin-top:10px}}
