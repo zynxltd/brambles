@@ -121,6 +121,11 @@
                     show_badges: true,
                     price_class: 'price--large'
                   -%}
+                  {% if product.handle == 'demo-apricot-cottage-tulip' %}
+                  {% assign selected_pack = product.selected_or_first_available_variant %}
+                  {% assign quantity_per_pack = selected_pack.title | split: ' ' | first | plus: 0 %}
+                  {% if quantity_per_pack > 0 %}<span class="nursery-unit">{{ selected_pack.price | times: 1.0 | divided_by: quantity_per_pack | round | money }} per bulb{% if selected_pack.compare_at_price > selected_pack.price %} · Save {{ selected_pack.compare_at_price | minus: selected_pack.price | money }} per pack{% endif %}</span>{% endif %}
+                  {% endif %}
                 </div>
                 {%- if product.quantity_price_breaks_configured? -%}
                   <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
@@ -513,7 +518,7 @@
                 -%}
                 {% if settings.bb_sticky_buy != false and product.gift_card? == false %}
                   <bb-sticky-buy class="bb-sticky" aria-label="Quick purchase" hidden>
-                    <span id="BBStickyPrice-{{ section.id }}" class="bb-sticky__price">{{ product.selected_or_first_available_variant.price | money }}</span>
+                    <span id="BBStickyPrice-{{ section.id }}" class="bb-sticky__price">{% unless product.has_only_default_variant %}<small>{{ product.selected_or_first_available_variant.title | escape }}</small>{% endunless %}{{ product.selected_or_first_available_variant.price | money }}</span>
                     <button class="button" type="button">{{ 'products.product.add_to_cart' | t }}</button>
                   </bb-sticky-buy>
                 {% endif %}

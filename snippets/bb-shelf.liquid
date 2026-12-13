@@ -1,4 +1,4 @@
-{% if request.page_type == 'index' or request.page_type == 'collection' or request.page_type == 'product' or request.page_type == 'search' or request.page_type == 'cart' %}
+{% if request.page_type == 'list-collections' or request.page_type == 'page' or request.page_type == 'index' or request.page_type == 'collection' or request.page_type == 'product' or request.page_type == 'search' or request.page_type == 'cart' %}
 <div class="page-width nursery" data-current="{{ product.handle }}">
   <template id="nursery-stock">
   {% for plant in collections.all.products limit: 24 %}
@@ -8,6 +8,7 @@
   <strong>{{ plant.title | escape }}</strong>
   {% if plant.price_varies %}From {% endif %}{{ plant.price | money }}</a>
   {% render 'bb-facts', item: plant, compact: true %}
+  <details class="nursery-compare"><summary>Care notes</summary>{% render 'bb-facts', item: plant, care: true %}</details>
   </article>
   {% endfor %}
   </template>

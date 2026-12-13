@@ -52,3 +52,31 @@ body .bb-product-info .product__title h1,body .collection-hero__title,.nursery-g
 .nursery-deal img{width:100%;height:auto}.nursery-deal div{padding:20px 20px 20px 0}.nursery-deal h2{margin:6px 0}.nursery-deal b{color:#a23548;font-size:2.2rem;margin-left:8px}
 @media(min-width:990px){.bb-product-info.product__info-container>*+*{margin:1.1rem 0}.bb-product-info .product-form{margin:1rem 0}.bb-product-info .product__title h1{font-size:clamp(34px,3vw,52px)}.bb-product-info .price{font-size:2.3rem}}
 @media(max-width:749px){body .bb-hero{min-height:auto}body .bb-hero__text{padding:26px 20px}body .bb-hero h1{font-size:4.4rem}body .bb-hero .bb-actions{display:flex;flex-wrap:wrap;gap:8px;width:100%}body .bb-hero .button{flex:1 1 auto;min-width:0;padding-inline:10px;font-size:14px}body .bb-hero__description{margin:14px 0 18px}body .bb-footer-directory{grid-template-columns:1fr 1fr}body .bb-footer-directory>div:first-child{grid-column:1/-1}.nursery-deal{display:block}.nursery-deal div{padding:20px}.bb-product-info .product__title h1{font-size:3rem}.nursery-intro{font-size:14px}.bb-product-info .product-form{margin:1.5rem 0}.product-card-wrapper .card__heading{min-height:2.4em}}
+
+.nursery-search{display:none}
+@media(min-width:990px){
+.header-wrapper--garden header.header{grid-template:'brand search actions' auto / auto minmax(260px,1fr) auto;gap:3rem}
+.header-wrapper--garden .header__icons .header__search{display:none}
+.nursery-search{grid-area:search;position:relative;display:flex;align-items:center;width:min(100%,600px);margin:auto;border-radius:26px;background:#f6f7f1;border:1px solid #d6ded2}
+.nursery-search:focus-within{border-color:#24583c}
+.nursery-search input[type=search]{flex:1;min-width:0;font:inherit;background:none;padding:0 18px;border:0;outline:none;box-shadow:none;height:44px}
+.nursery-search button{font:inherit;border:none;background:transparent;cursor:pointer;color:#214633}
+.nursery-search>button{display:grid;place-items:center;width:48px;height:44px}
+.nursery-search svg{width:20px;height:20px}
+#nursery-matches{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:10;box-shadow:0 15px 35px #13271924;background:white;padding:18px;border-radius:15px;border:1px solid #e3e8dc}
+#nursery-matches a:not([hidden]){display:grid;grid-template-columns:46px 1fr auto;gap:14px;align-items:center;text-decoration:none;color:#173f30;font-size:15px;padding:7px;border-radius:8px}
+#nursery-matches a:hover,#nursery-matches a:focus{background:#f1f5e9}
+#nursery-matches img,#nursery-matches .bb-photo{width:46px;height:46px;object-fit:cover;border-radius:6px}
+#nursery-matches button{margin-top:12px;text-decoration:underline}
+}
+.nursery-unit{display:inline-block;font-size:14px;color:#285135;font-weight:600}
+.bb-sticky__price small{display:block;line-height:1.1;color:#506c56}
+.nursery-compare{font-size:14px;margin-top:14px}.nursery-compare summary{color:#31583e;text-decoration:underline}
+.nursery-year{max-width:900px;margin:4rem auto}.nursery-year details{border-top:1px solid #dce4d6}
+.nursery-year summary{padding:16px 8px;color:#1b4435;font:24px Georgia,serif;display:flex;align-items:center;gap:16px}
+.nursery-year summary small{font:14px system-ui;color:#506553}
+.nursery-year summary:after{content:'+';margin-left:auto}.nursery-year details[open] summary:after{content:'−'}
+.nursery-year details div{background:#f2f6eb;border-radius:14px;padding:24px;margin-bottom:15px}
+.nursery-year h3{margin:0}.nursery-year p{max-width:64ch}
+body .bb-nav__items{justify-content:space-between}
+@media(max-width:749px){.nursery-grid article .nursery-facts{display:flex}.nursery-grid article .nursery-facts span:last-child{display:none}.nursery-grid .nursery-compare{font-size:13px}.nursery-bar{min-height:44px}}

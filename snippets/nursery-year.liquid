@@ -1,0 +1,8 @@
+<section class="page-width nursery-year">
+<p class="bb-kicker">A year in the garden</p><h2>What to do this season</h2>
+{% assign month = 'now' | date: '%m' | plus: 0 %}
+{% assign seasons = 'Spring|March to May|Start with a sunny pot|Plant strawberries with the crown at compost level. Give new plants a thorough drink, then check moisture regularly as the days warm up.|grow-your-own|Grow strawberries;Summer|June to August|Keep the flowers coming|Cut fading dahlia flowers just above a strong pair of leaves. After the first salvia flush, trim the spent spikes and water if the soil is dry.|perennials|Explore perennials;Autumn|September to November|Plant a spring display|Choose a large pot with drainage holes. Plant tulips in late autumn at the depth shown on the packet. Mark the pot with the variety and date.|flower-bulbs|Choose flower bulbs;Winter|December to February|Look after pots and plan ahead|Raise pots on feet so rain can escape. Check stored tubers for soft spots and draw up a sunny border plan while the shapes of the garden are easy to see.|plants-for-pots|Plan a container garden' | split: ';' %}
+{% for season in seasons %}{% assign fields = season | split: '|' %}{% assign season_handle = fields[4] %}{% assign start = forloop.index | times: 3 %}{% assign stop = start | plus: 2 %}
+<details {% if month >= start and month <= stop %}open{% elsif forloop.last and month < 3 %}open{% endif %}><summary>{{ fields[0] }} <small>{{ fields[1] }}</small></summary>
+<div><h3>{{ fields[2] }}</h3><p>{{ fields[3] }}</p><a class="link" href="{{ collections[season_handle].url }}">{{ fields[5] }} →</a></div>
+</details>{% endfor %}</section>

@@ -39,6 +39,9 @@
     {% endif %}
   </div>
 </header>
+{% if template.suffix == 'bb-seasonal' or template.suffix == 'seasonal' or template.suffix == 'bb-guides' or template.suffix == 'guides' %}
+{% render 'nursery-year' %}
+{% endif %}
 {% if story_kind == 'offers' %}
 <section class="page-width nursery-deals">
 {% for plant in collections.all.products limit: 48 %}{% for opt in plant.variants %}

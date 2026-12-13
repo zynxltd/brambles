@@ -1,4 +1,19 @@
 (()=>{
+const form=document.querySelector('.nursery-search');
+if(!form)return;
+const input=form.querySelector('input[type=search]'),panel=form.querySelector('#nursery-matches'),links=[...panel.querySelectorAll('a')];
+const refresh=()=>{let count=0;const words=input.value.toLowerCase().trim().split(/\s+/);
+for(const link of links){let matches=words.every(term=>link.dataset.terms.toLowerCase().includes(term));link.hidden=!matches||++count>5}
+panel.querySelector('button').hidden=!input.value.trim();panel.hidden=false;
+panel.querySelector('strong').textContent=count?'Explore the nursery':'Search the full catalogue'};
+input.addEventListener('input',refresh);input.addEventListener('focus',refresh);input.addEventListener('click',refresh);
+form.addEventListener('focusout',e=>{if(!form.contains(e.relatedTarget))panel.hidden=true});
+document.addEventListener('pointerdown',e=>{if(!form.contains(e.target))panel.hidden=true});
+form.addEventListener('keydown',e=>{const visible=links.filter(a=>!a.hidden);
+if(e.key==='Escape'){e.preventDefault();input.focus();panel.hidden=true}
+if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(panel.hidden)refresh();const pos=visible.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:-1);(visible[pos]||input).focus()}})
+})();
+(()=>{
 const q=(sel,root=document)=>root.querySelector(sel), shelf=q('.nursery');
 if(!shelf)return;
 const entries=[...q('#nursery-stock').content.children],dialog=q('#nursery-dialog'),controls=q('#nursery-controls'),current=shelf.dataset.current;
