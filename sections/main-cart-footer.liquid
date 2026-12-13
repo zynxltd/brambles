@@ -44,6 +44,10 @@
               {% render block %}
             {%- when 'subtotal' -%}
               <div class="js-contents" {{ block.shopify_attributes }}>
+                {% if cart.item_count > 0 %}
+                <div class="nursery-checkout"><span><small>Estimated total</small><strong>{{ cart.total_price | money }}</strong></span>
+                <button class="button" type="submit" name="checkout" form="cart">Checkout →</button></div>
+                {% endif %}
                 <h2 class="nursery-summary">Order summary</h2>
                 <p class="nursery-row"><span>Subtotal ({{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %})</span><strong>{{ cart.items_subtotal_price | money }}</strong></p>
                 <p class="nursery-row"><span>Delivery</span><a href="{% render 'bb-content-url', handle: 'delivery' %}">Calculated at checkout</a></p>

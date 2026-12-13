@@ -51,3 +51,20 @@ if(current)heart(q('.bb-pdp-photo'),current,q('h1')?.textContent||'product');
 decorate();
 new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches('.product-card-wrapper')||q('.product-card-wrapper',n)))))decorate()}).observe(q('main'),{childList:true,subtree:true});
 })();
+(()=>{
+const footer=document.querySelector('#main-cart-footer');
+if(!footer || !('IntersectionObserver' in window))return;
+const full=footer.querySelector('.cart__checkout-button');
+if(!full)return;
+function update(){
+const bar=footer.querySelector('.nursery-checkout');
+if(!bar)return;
+const pending=!!document.querySelector('cart-items .cart__items--disabled,cart-items .cart__items.disabled');
+bar.toggleAttribute('data-visible',full.getBoundingClientRect().top>innerHeight-25&&!full.disabled&&!pending);
+}
+new IntersectionObserver(update,{rootMargin:'0px 0px -25px 0px'}).observe(full);
+new MutationObserver(update).observe(footer,{childList:true,subtree:true});
+const items=document.querySelector('cart-items');
+if(items)new MutationObserver(update).observe(items,{attributes:true,attributeFilter:['class'],subtree:true});
+update();
+})();
