@@ -1,50 +1,50 @@
-{{ 'component-card.css' | asset_url | stylesheet_tag }}
-{{ 'section-collection-list.css' | asset_url | stylesheet_tag }}
+{{ 'bb-browse.css' | asset_url | stylesheet_tag }}
 
-<div class="page-width">
-  <h1 class="title title--primary inline-richtext{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-    {{ section.settings.title }}
-  </h1>
-  {%- liquid
-    case section.settings.sort
-      when 'products_high', 'products_low'
-        assign collections = collections | sort: 'all_products_count'
-      when 'date', 'date_reversed'
-        assign collections = collections | sort: 'published_at'
-    endcase
-
-    if section.settings.sort == 'products_high' or section.settings.sort == 'date_reversed' or section.settings.sort == 'alphabetical_reversed'
-      assign collections = collections | reverse
-    endif
-
-    assign moduloResult = 28 | modulo: section.settings.columns_desktop
-    assign paginate_by = 30
-    if moduloResult == 0
-      assign paginate_by = 28
-    endif
-  -%}
-  {%- paginate collections by paginate_by -%}
-    <ul
-      class="collection-list grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down"
-      role="list"
-    >
+{%- liquid
+  case section.settings.sort
+    when 'products_high', 'products_low'
+      assign collections = collections | sort: 'all_products_count'
+    when 'date', 'date_reversed'
+      assign collections = collections | sort: 'published_at'
+  endcase
+  if section.settings.sort == 'products_high' or section.settings.sort == 'date_reversed' or section.settings.sort == 'alphabetical_reversed'
+    assign collections = collections | reverse
+  endif
+  assign columns = section.settings.columns_desktop | default: 3
+  assign page_size = columns | times: 8
+-%}
+<div class="bb-browse-surface bb-directory page-width" style="--bb-desktop-cols: {{ columns }}; --bb-mobile-cols: {{ section.settings.columns_mobile | default: 2 }};">
+  <header>
+    <p class="bb-browse-kicker">Explore the garden</p>
+    <h1 class="bb-directory-heading title title--primary inline-richtext">
+      {{ section.settings.title | default: 'Shop by collection' }}
+    </h1>
+    {% if section.settings.intro != blank %}
+      <div class="bb-directory-description rte">{{ section.settings.intro }}</div>
+    {% endif %}
+  </header>
+  {%- paginate collections by page_size -%}
+    <ul class="bb-directory-grid" role="list">
       {%- for collection in collections -%}
-        <li
-          class="collection-list__item grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-          {% if settings.animations_reveal_on_scroll %}
-            data-cascade
-            style="--animation-order: {{ forloop.index }};"
-          {% endif %}
-        >
-          {% render 'card-collection',
-            card_collection: collection,
-            media_aspect_ratio: section.settings.image_ratio,
-            columns: 3
+        <li>
+          {% render 'bb-directory-card', collection: collection, image_ratio: section.settings.image_ratio %}
+        </li>
+      {%- else -%}
+        <li class="bb-directory-grid__empty">
+          {% render 'bb-browse-empty',
+            title: 'No collections to show here yet',
+            copy: 'Browse the full shop from here, or use search to find a specific plant.',
+            primary_url: routes.all_products_collection_url,
+            primary_label: 'Shop all products',
+            secondary_url: routes.search_url,
+            secondary_label: 'Search the shop'
           %}
         </li>
       {%- endfor -%}
     </ul>
-    {% render 'pagination', paginate: paginate %}
+    {% if paginate.pages > 1 %}
+      {% render 'pagination', paginate: paginate %}
+    {% endif %}
   {%- endpaginate -%}
 </div>
 {% schema %}
@@ -52,6 +52,11 @@
   "name": "t:sections.main-list-collections.name",
   "class": "section",
   "settings": [
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Directory introduction"
+    },
     {
       "type": "inline_richtext",
       "id": "title",

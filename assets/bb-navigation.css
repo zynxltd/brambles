@@ -1,0 +1,29 @@
+.bb-nav{display:block;background:rgb(var(--color-background));border-top:1px solid #e5ebe4;border-bottom:1px solid #e0e7de}
+.header-wrapper--garden .header{display:grid;grid-template:'brand actions' auto / minmax(0,1fr) auto}
+.header-wrapper--garden .header__heading,.header-wrapper--garden a.header__heading-link{grid-area:brand;justify-self:start}
+.header-wrapper--garden .header__icons{grid-area:actions}
+.bb-nav__mobile{display:none}
+.bb-nav__items{display:flex;align-items:center;flex-wrap:wrap;gap:.15rem 1.8rem}
+.bb-nav__item a,.bb-nav__item summary,.bb-nav__mobile-menu>summary{display:flex;align-items:center;gap:.6rem;color:inherit;min-height:4.4rem;font-size:1.42rem;font-weight:650;white-space:nowrap;text-decoration:none}
+.bb-nav summary{list-style:none;cursor:pointer}
+.bb-nav summary::-webkit-details-marker{display:none}
+.bb-nav__item a:hover,.bb-nav__item summary:hover{text-decoration:underline;text-underline-offset:.28rem}
+.bb-nav__item a:focus-visible,.bb-nav summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.bb-nav summary>svg{width:.8rem;height:.65rem;position:static}
+.bb-nav details[open]>summary>svg{transform:rotate(180deg)}
+.bb-nav__group{position:relative}
+.bb-nav__submenu{position:absolute;top:100%;left:0;z-index:6;min-width:21rem;background:rgb(var(--color-background));border:1px solid #dce6db;box-shadow:0 9px 25px #14332320;border-radius:0 0 8px 8px;padding:.5rem 1rem}
+.bb-nav__submenu li:first-child{border-bottom:1px solid #e5ebe4}
+.bb-nav__submenu a{padding-inline:.65rem;white-space:normal}
+.bb-nav__offers{color:#884927!important}
+@media(max-width:989px){
+  .bb-nav__desktop{display:none}
+  .bb-nav__mobile{display:block}
+  .bb-nav__mobile-menu>summary{justify-content:space-between}
+  .bb-nav__menu-label{display:flex;align-items:center;gap:.8rem}
+  .bb-nav__menu-label svg{width:1.4rem;height:1.4rem}
+  .bb-nav__items{display:block;margin-bottom:.7rem}
+  .bb-nav__item{border-top:1px solid #e5ebe4}
+  .bb-nav__item a,.bb-nav__item summary{white-space:normal;justify-content:space-between}
+  .bb-nav__submenu{position:static;box-shadow:none;border:0;padding-inline:1.2rem}
+}

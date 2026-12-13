@@ -1,0 +1,16 @@
+<nav class="bb-footer-directory page-width" aria-label="Store help and garden guides">
+  {% assign help_groups = 'Growing with us|about:About us,guides:Growing guides,seasonal:Seasonal edit;Customer help|contact:Contact,delivery:Delivery,faq:Frequently asked questions,guarantee:Plant guarantee' | split: ';' %}
+  {% for group in help_groups %}
+    {% assign group_parts = group | split: '|' %}
+    {% assign items = group_parts[1] | split: ',' %}
+    <div>
+      <h2>{{ group_parts.first | escape }}</h2>
+      <ul class="list-unstyled">
+        {% for item in items %}
+          {% assign values = item | split: ':' %}
+          <li><a href="{% render 'bb-content-url', handle: values.first %}">{{ values.last | escape }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+</nav>

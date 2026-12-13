@@ -1,0 +1,509 @@
+{{ 'bb-content.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign story_kind = section.settings.kind | default: 'general'
+  assign story_scheme = section.settings.color_scheme | default: 'scheme-2'
+  assign title = section.settings.heading | default: page.title | default: 'Bramble & Bloom'
+  assign show_questions = false
+  assign show_cards = false
+  capture first_url
+    render 'bb-content-action', url: section.settings.primary_url, target: section.settings.primary_target
+  endcapture
+  capture second_url
+    render 'bb-content-action', url: section.settings.secondary_url, target: section.settings.secondary_target
+  endcapture
+  for block in section.blocks
+    if block.type == 'question'
+      assign show_questions = true
+    elsif block.type == 'card'
+      assign show_cards = true
+    endif
+  endfor
+-%}
+<header class="bb-content-hero color-{{ story_scheme }}{% if section.settings.image != blank %} bb-content-hero--image{% endif %}">
+  <div class="page-width bb-content-hero__grid">
+    <div>
+      {% if section.settings.eyebrow != blank %}<p class="bb-kicker">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+      <h1>{{ title | escape }}</h1>
+      {% if section.settings.description != blank %}<div class="rte bb-content-hero__summary">{{ section.settings.description }}</div>{% endif %}
+      {% if first_url != blank and section.settings.primary_label != blank or second_url != blank and section.settings.secondary_label != blank %}
+        <div class="bb-content-actions">
+          {% if first_url != blank and section.settings.primary_label != blank %}<a class="button" href="{{ first_url | strip }}">{{ section.settings.primary_label | escape }}</a>{% endif %}
+          {% if second_url != blank and section.settings.secondary_label != blank %}<a class="button button--secondary" href="{{ second_url | strip }}">{{ section.settings.secondary_label | escape }}</a>{% endif %}
+        </div>
+      {% endif %}
+    </div>
+    {% if section.settings.image != blank %}
+      <figure class="bb-content-hero__image">
+        {{ section.settings.image | image_url: width: 1440 | image_tag: widths: '360,540,780,960,1200,1440', sizes: '(min-width: 990px) 42vw, calc(100vw - 3rem)', fetchpriority: 'high' }}
+      </figure>
+    {% endif %}
+  </div>
+</header>
+{%- assign authored_body = page.content | default: section.settings.body -%}
+{% if authored_body != blank %}
+  <div class="bb-content-prose page-width"><div class="rte">{{ authored_body }}</div></div>
+{% endif %}
+{% if story_kind == 'offers' and section.settings.offer_collection != blank %}
+  {%- assign offers = section.settings.offer_collection -%}
+  <section class="bb-content-offer-set page-width" aria-labelledby="bb-content-offers-{{ section.id }}">
+    <div>
+      <p class="bb-kicker">SHOP THE COLLECTION</p>
+      <h2 id="bb-content-offers-{{ section.id }}">{{ offers.title | escape }}</h2>
+      {% if offers.description != blank %}<div class="rte">{{ offers.description }}</div>{% endif %}
+    </div>
+    <a href="{{ offers.url }}" class="button">View {{ offers.title | escape }}</a>
+  </section>
+{% endif %}
+{% if show_cards %}
+  <section class="bb-content-cards page-width" aria-labelledby="bb-content-cards-{{ section.id }}">
+    <h2 id="bb-content-cards-{{ section.id }}">{{ section.settings.cards_heading | default: 'Explore more' | escape }}</h2>
+    <ul class="bb-content-cards__list" role="list">
+      {% for block in section.blocks %}
+        {% if block.type == 'card' %}
+          {% capture card_url %}{% render 'bb-content-action', url: block.settings.url, target: block.settings.target %}{% endcapture %}
+          <li class="bb-content-card" {{ block.shopify_attributes }}>
+            {% if block.settings.image != blank %}
+              <div class="bb-content-card__image">
+                {{ block.settings.image | image_url: width: 840 | image_tag: widths: '260,420,620,840', sizes: '(min-width: 990px) 30vw, (min-width: 750px) 44vw, calc(100vw - 3rem)', loading: 'lazy' }}
+              </div>
+            {% endif %}
+            <div class="bb-content-card__copy">
+              {% if block.settings.kicker != blank %}<p class="bb-kicker">{{ block.settings.kicker | escape }}</p>{% endif %}
+              <h3>{{ block.settings.title | escape }}</h3>
+              {% if block.settings.copy != blank %}<div class="rte">{{ block.settings.copy }}</div>{% endif %}
+              {% if card_url != blank and block.settings.label != blank %}<a class="link underlined-link" href="{{ card_url | strip }}">{{ block.settings.label | escape }}</a>{% endif %}
+            </div>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
+{% if show_questions %}
+  <section class="bb-content-faq page-width" aria-labelledby="bb-content-faq-{{ section.id }}">
+    <h2 id="bb-content-faq-{{ section.id }}">{{ section.settings.faq_heading | default: 'Frequently asked questions' | escape }}</h2>
+    {% for block in section.blocks %}
+      {% if block.type == 'question' and block.settings.question != blank %}
+        <details class="bb-content-disclosure" {{ block.shopify_attributes }}>
+          <summary><span>{{ block.settings.question | escape }}</span><span class="bb-content-disclosure__icon" aria-hidden="true"></span></summary>
+          <div class="rte">{{ block.settings.answer }}</div>
+        </details>
+      {% endif %}
+    {% endfor %}
+  </section>
+{% endif %}
+{% if section.settings.help_strip and story_kind != 'contact' %}
+  {% capture help_url %}{% render 'bb-content-url', handle: 'contact' %}{% endcapture %}
+  <aside class="bb-content-help page-width" aria-label="Contact and support">
+    <div>
+      <h2>{{ section.settings.help_heading | default: 'Need a hand?' | escape }}</h2>
+      {% if section.settings.help_text != blank %}<p>{{ section.settings.help_text | escape }}</p>{% endif %}
+    </div>
+    <a href="{{ help_url | strip }}" class="button button--secondary">Contact us</a>
+  </aside>
+{% endif %}
+{% schema %}
+{
+  "name": "Garden content page",
+  "max_blocks": 18,
+  "settings": [
+    {
+      "type": "select",
+      "id": "kind",
+      "label": "Page type",
+      "default": "general",
+      "options": [
+        {
+          "value": "general",
+          "label": "General"
+        },
+        {
+          "value": "offers",
+          "label": "Offers"
+        },
+        {
+          "value": "contact",
+          "label": "Contact"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Introduction"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Optional hero photo"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Hero colour scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "First button"
+    },
+    {
+      "type": "select",
+      "id": "primary_target",
+      "label": "First button destination",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "all",
+          "label": "All products"
+        },
+        {
+          "value": "collections",
+          "label": "All collections"
+        },
+        {
+          "value": "home",
+          "label": "Home"
+        },
+        {
+          "value": "account",
+          "label": "Customer account"
+        },
+        {
+          "value": "shipping-policy",
+          "label": "Shopify shipping policy"
+        },
+        {
+          "value": "refund-policy",
+          "label": "Shopify refund policy"
+        },
+        {
+          "value": "privacy-policy",
+          "label": "Shopify privacy policy"
+        },
+        {
+          "value": "about",
+          "label": "About"
+        },
+        {
+          "value": "offers",
+          "label": "Offers"
+        },
+        {
+          "value": "club",
+          "label": "Garden Club"
+        },
+        {
+          "value": "delivery",
+          "label": "Delivery"
+        },
+        {
+          "value": "guarantee",
+          "label": "Guarantee"
+        },
+        {
+          "value": "guides",
+          "label": "Growing guides"
+        },
+        {
+          "value": "faq",
+          "label": "Frequently asked questions"
+        },
+        {
+          "value": "contact",
+          "label": "Contact"
+        },
+        {
+          "value": "seasonal",
+          "label": "Seasonal"
+        }
+      ]
+    },
+    {
+      "type": "url",
+      "id": "primary_url",
+      "label": "First button custom link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Second button"
+    },
+    {
+      "type": "select",
+      "id": "secondary_target",
+      "label": "Second button destination",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "all",
+          "label": "All products"
+        },
+        {
+          "value": "collections",
+          "label": "All collections"
+        },
+        {
+          "value": "home",
+          "label": "Home"
+        },
+        {
+          "value": "account",
+          "label": "Customer account"
+        },
+        {
+          "value": "shipping-policy",
+          "label": "Shopify shipping policy"
+        },
+        {
+          "value": "refund-policy",
+          "label": "Shopify refund policy"
+        },
+        {
+          "value": "privacy-policy",
+          "label": "Shopify privacy policy"
+        },
+        {
+          "value": "about",
+          "label": "About"
+        },
+        {
+          "value": "offers",
+          "label": "Offers"
+        },
+        {
+          "value": "club",
+          "label": "Garden Club"
+        },
+        {
+          "value": "delivery",
+          "label": "Delivery"
+        },
+        {
+          "value": "guarantee",
+          "label": "Guarantee"
+        },
+        {
+          "value": "guides",
+          "label": "Growing guides"
+        },
+        {
+          "value": "faq",
+          "label": "Frequently asked questions"
+        },
+        {
+          "value": "contact",
+          "label": "Contact"
+        },
+        {
+          "value": "seasonal",
+          "label": "Seasonal"
+        }
+      ]
+    },
+    {
+      "type": "url",
+      "id": "secondary_url",
+      "label": "Second button custom link"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Page body fallback",
+      "info": "An assigned Shopify page body takes priority."
+    },
+    {
+      "type": "collection",
+      "id": "offer_collection",
+      "label": "Optional offers collection"
+    },
+    {
+      "type": "text",
+      "id": "cards_heading",
+      "label": "Card group heading",
+      "default": "Explore more"
+    },
+    {
+      "type": "text",
+      "id": "faq_heading",
+      "label": "FAQ group heading",
+      "default": "Frequently asked questions"
+    },
+    {
+      "type": "checkbox",
+      "id": "help_strip",
+      "label": "Show support link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "help_heading",
+      "label": "Support heading",
+      "default": "Need a hand?"
+    },
+    {
+      "type": "text",
+      "id": "help_text",
+      "label": "Support description",
+      "default": "Tell us what you need help with."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Helpful card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "kicker",
+          "label": "Eyebrow"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Helpful information"
+        },
+        {
+          "type": "richtext",
+          "id": "copy",
+          "label": "Details"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Optional photo"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Link label"
+        },
+        {
+          "type": "select",
+          "id": "target",
+          "label": "Link destination",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "all",
+              "label": "All products"
+            },
+            {
+              "value": "collections",
+              "label": "All collections"
+            },
+            {
+              "value": "home",
+              "label": "Home"
+            },
+            {
+              "value": "account",
+              "label": "Customer account"
+            },
+            {
+              "value": "shipping-policy",
+              "label": "Shopify shipping policy"
+            },
+            {
+              "value": "refund-policy",
+              "label": "Shopify refund policy"
+            },
+            {
+              "value": "privacy-policy",
+              "label": "Shopify privacy policy"
+            },
+            {
+              "value": "about",
+              "label": "About"
+            },
+            {
+              "value": "offers",
+              "label": "Offers"
+            },
+            {
+              "value": "club",
+              "label": "Garden Club"
+            },
+            {
+              "value": "delivery",
+              "label": "Delivery"
+            },
+            {
+              "value": "guarantee",
+              "label": "Guarantee"
+            },
+            {
+              "value": "guides",
+              "label": "Growing guides"
+            },
+            {
+              "value": "faq",
+              "label": "Frequently asked questions"
+            },
+            {
+              "value": "contact",
+              "label": "Contact"
+            },
+            {
+              "value": "seasonal",
+              "label": "Seasonal"
+            }
+          ]
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Custom link"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "Question and answer",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "What should I know?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Add your answer here.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Garden content page"
+    }
+  ]
+}
+{% endschema %}

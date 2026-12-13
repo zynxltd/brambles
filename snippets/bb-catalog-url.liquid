@@ -1,0 +1,15 @@
+{%- liquid
+  assign target = collections[handle]
+  if handle == 'all'
+    echo routes.all_products_collection_url
+  elsif target != blank and target.url != blank
+    echo target.url
+  elsif handle == 'new'
+    echo routes.all_products_collection_url | append: '?sort_by=created-descending'
+  elsif search != blank
+    assign encoded = search | url_encode
+    echo routes.search_url | append: '?type=product&q=' | append: encoded
+  else
+    echo routes.collections_url
+  endif
+-%}

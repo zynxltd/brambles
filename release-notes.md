@@ -1,3 +1,9 @@
+# 1.1.0
+
+- Add a garden category navigation with native collection routes and search fallbacks, working editorial destinations and a help directory.
+- Improve collection, search, product and planting information layouts using Shopify catalogue and merchant data.
+- Keep the theme shoppable when the catalogue is configured; label empty states honestly and never invent stock, policies or reviews.
+
 # 1.0.1
 
 - Default missing or zero typography settings, including on the password page, and retain a usable layout before a saved configuration is available.

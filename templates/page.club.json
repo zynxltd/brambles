@@ -1,45 +1,47 @@
 {
   "sections": {
-    "hero": {
-      "type": "bb-hero",
+    "content": {
+      "type": "bb-content",
       "settings": {
-        "title": "The Garden Club",
-        "kicker": "FOR GARDEN LOVERS",
-        "copy": "<p>Find out how membership works, what is included and how to join.</p>",
-        "primary": "Explore plants",
-        "secondary": "",
+        "kind": "general",
+        "eyebrow": "FOR GARDEN LOVERS",
+        "heading": "The Garden Club",
+        "description": "<p>Find out how to check existing membership or ask about joining. If a membership is available, its current terms will be shown before you commit.</p>",
         "color_scheme": "scheme-2",
-        "title_is_h1": true
-      }
-    },
-    "main": {
-      "type": "bb-page-copy",
-      "settings": {}
-    },
-    "club-links": {
-      "type": "bb-links",
-      "settings": {
-        "heading": "Already a member?",
-        "kicker": "GARDEN CLUB",
-        "description": "Sign in to check your account. Membership benefits depend on the store’s terms."
+        "primary_label": "Sign in to your account",
+        "primary_target": "account",
+        "secondary_label": "Ask about the club",
+        "secondary_target": "contact",
+        "cards_heading": "Garden Club information",
+        "help_strip": true
       },
       "blocks": {
-        "account": {
-          "type": "link",
+        "card-1": {
+          "type": "card",
           "settings": {
-            "label": "Sign in",
-            "account": true
+            "title": "Check an existing membership",
+            "copy": "<p>Sign in with the email you used when joining. If your membership isn’t shown, contact us with the order number if you have one.</p>",
+            "target": "account",
+            "label": "Find your account"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "title": "Thinking of joining?",
+            "copy": "<p>Contact us for current availability and terms. Nothing on this page creates or charges for membership.</p>",
+            "target": "contact",
+            "label": "Ask about membership"
           }
         }
       },
       "block_order": [
-        "account"
+        "card-1",
+        "card-2"
       ]
     }
   },
   "order": [
-    "hero",
-    "main",
-    "club-links"
+    "content"
   ]
 }

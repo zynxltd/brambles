@@ -1,0 +1,29 @@
+{
+  "sections": {
+    "content": {
+      "type": "bb-content",
+      "settings": {
+        "kind": "contact",
+        "eyebrow": "WE CAN HELP",
+        "heading": "Contact us",
+        "description": "<p>Ask about a product, delivery or an existing order. If you already have an order number, keep it to hand.</p>",
+        "color_scheme": "scheme-2",
+        "primary_label": "Send a message",
+        "primary_target": "none",
+        "secondary_label": "Read the FAQs",
+        "secondary_target": "faq",
+        "cards_heading": "Help before you send",
+        "help_strip": false,
+        "primary_url": "#garden-contact"
+      }
+    },
+    "contact-form": {
+      "type": "bb-help-contact",
+      "settings": {}
+    }
+  },
+  "order": [
+    "content",
+    "contact-form"
+  ]
+}

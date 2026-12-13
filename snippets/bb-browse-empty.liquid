@@ -1,0 +1,21 @@
+{%- comment -%}
+  Empty states for collection, collection directory and search. No product facts
+  are inferred from a filtered result; the caller supplies the appropriate copy.
+{%- endcomment -%}
+<div class="bb-browse-empty">
+  <span class="bb-browse-empty__icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+      <path d="M12 21v-8m0 4c0-4.4 2.8-6.8 7-7 0 4.4-2.8 7-7 7Zm0-3C12 8.8 9.5 6 5 5c0 5 2.7 8 7 9Z"/>
+    </svg>
+  </span>
+  <h2 class="h2">{{ title | escape }}</h2>
+  <p>{{ copy | escape }}</p>
+  {%- if primary_url != blank -%}
+    <div class="bb-browse-empty__actions">
+      <a class="button" href="{{ primary_url | escape }}">{{ primary_label | escape }}</a>
+      {% if secondary_url != blank %}
+        <a class="button button--secondary" href="{{ secondary_url | escape }}">{{ secondary_label | escape }}</a>
+      {% endif %}
+    </div>
+  {%- endif -%}
+</div>

@@ -1,1 +1,1 @@
-<span class="bb-wordmark">{{ settings.bb_wordmark | default: shop.name | escape }}</span>
+<span class="bb-wordmark">{% if settings.color_schemes == blank %}{{ settings.bb_wordmark | default: 'Bramble & Bloom' | escape }}{% else %}{{ settings.bb_wordmark | default: shop.name | escape }}{% endif %}</span>

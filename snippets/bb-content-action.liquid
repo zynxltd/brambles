@@ -1,0 +1,23 @@
+{%- liquid
+  if url != blank
+    echo url
+  elsif target == 'all'
+    echo routes.all_products_collection_url
+  elsif target == 'collections'
+    echo routes.collections_url
+  elsif target == 'home'
+    echo routes.root_url
+  elsif target == 'account'
+    if shop.customer_accounts_enabled
+      echo routes.account_url
+    endif
+  elsif target == 'shipping-policy'
+    echo shop.shipping_policy.url
+  elsif target == 'refund-policy'
+    echo shop.refund_policy.url
+  elsif target == 'privacy-policy'
+    echo shop.privacy_policy.url
+  elsif target != blank and target != 'none'
+    render 'bb-content-url', handle: target
+  endif
+-%}

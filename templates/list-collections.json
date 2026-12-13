@@ -3,9 +3,12 @@
     "main": {
       "type": "main-list-collections",
       "settings": {
-        "title": "Collections",
+        "title": "Shop by collection",
         "sort": "alphabetical",
-        "image_ratio": "square"
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "columns_mobile": "2",
+        "intro": "<p>Find a collection for your space, whether you’re planning a border, planting bulbs or growing in pots.</p>"
       }
     }
   },

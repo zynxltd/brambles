@@ -1,0 +1,72 @@
+{{ 'bb-content.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign form_id = 'BBContact-' | append: section.id
+  assign form_return = request.path
+  if template.name == 'collection' and template.suffix == 'bb-contact'
+    assign form_return = routes.all_products_collection_url | append: '?view=bb-contact'
+  elsif template.name == 'page' and page.template_suffix != 'contact'
+    assign form_return = request.path | append: '?view=contact'
+  endif
+  assign form_return = form_return | append: '#' | append: form_id
+  assign email_id = form_id | append: '-email'
+  assign body_label = section.settings.message_label | default: 'How can we help?'
+-%}
+<section id="garden-contact" class="bb-content-contact page-width" aria-labelledby="{{ form_id }}-heading">
+  <h2 id="{{ form_id }}-heading">{{ section.settings.heading | default: 'Send us a message' | escape }}</h2>
+  {% if section.settings.intro != blank %}<div class="rte">{{ section.settings.intro }}</div>{% endif %}
+  {%- form 'contact', id: form_id, return_to: form_return -%}
+    {% if form.posted_successfully? %}
+      <p class="bb-content-contact__notice" role="status" tabindex="-1">Thanks. Your message has been sent.</p>
+    {% endif %}
+    {% if form.errors %}
+      <div class="bb-content-contact__notice bb-content-contact__notice--error" role="alert" id="{{ form_id }}-errors">
+        <strong>Check the following before sending:</strong>
+        {{ form.errors | default_errors }}
+      </div>
+    {% endif %}
+    <div class="bb-content-contact__grid">
+      <div class="bb-content-contact__field">
+        <label for="{{ form_id }}-name">Name</label>
+        <input id="{{ form_id }}-name" type="text" name="contact[name]" autocomplete="name" value="{{ form.name | default: customer.name | escape }}">
+      </div>
+      <div class="bb-content-contact__field">
+        <label for="{{ email_id }}">Email address (required)</label>
+        <input id="{{ email_id }}" type="email" name="contact[email]" autocomplete="email" autocorrect="off" autocapitalize="off" required value="{{ form.email | default: customer.email | escape }}"{% if form.errors contains 'email' %} aria-invalid="true" aria-describedby="{{ form_id }}-errors"{% endif %}>
+      </div>
+      <div class="bb-content-contact__field">
+        <label for="{{ form_id }}-topic">What’s this about?</label>
+        <select id="{{ form_id }}-topic" name="contact[Topic]">
+          <option value="General enquiry"{% if form.Topic == 'General enquiry' %} selected{% endif %}>General enquiry</option>
+          <option value="Existing order"{% if form.Topic == 'Existing order' %} selected{% endif %}>Existing order</option>
+          <option value="Delivery"{% if form.Topic == 'Delivery' %} selected{% endif %}>Delivery</option>
+          <option value="Product or planting question"{% if form.Topic == 'Product or planting question' %} selected{% endif %}>Product or planting question</option>
+          <option value="Something else"{% if form.Topic == 'Something else' %} selected{% endif %}>Something else</option>
+        </select>
+      </div>
+      <div class="bb-content-contact__field">
+        <label for="{{ form_id }}-order">Order number (if you have one)</label>
+        <input id="{{ form_id }}-order" name="contact[Order number]" type="text" maxlength="80" value="{{ form['Order number'] | escape }}">
+      </div>
+    </div>
+    <div class="bb-content-contact__field">
+      <label for="{{ form_id }}-message">{{ body_label | escape }} (required)</label>
+      <textarea id="{{ form_id }}-message" name="contact[body]" rows="7" aria-describedby="{{ form_id }}-message-tip" required>{{ form.body | escape }}</textarea>
+      <p class="bb-content-contact__extra" id="{{ form_id }}-message-tip">Please don’t include passwords or payment details.</p>
+    </div>
+    <button type="submit" class="button">Send message</button>
+    {% if shop.privacy_policy != blank and shop.privacy_policy.url != blank %}
+      <p class="bb-content-contact__extra"><a class="link underlined-link" href="{{ shop.privacy_policy.url }}">Privacy policy</a></p>
+    {% endif %}
+  {%- endform -%}
+</section>
+{% schema %}
+{
+  "name":"Garden contact form","limit":1,
+  "settings":[
+    {"type":"text","id":"heading","label":"Heading","default":"Send us a message"},
+    {"type":"richtext","id":"intro","label":"Introduction","default":"<p>For an existing order, add the order number and a short description so we know what to look up.</p>"},
+    {"type":"text","id":"message_label","label":"Message label","default":"How can we help?"}
+  ],
+  "presets":[{"name":"Garden contact form"}]
+}
+{% endschema %}

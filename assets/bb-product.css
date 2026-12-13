@@ -1,0 +1,148 @@
+.bb-product-info {
+  --bb-product-edge: #dce5dc;
+  --bb-product-tint: #f2f6ef;
+  --bb-product-text: #193a2c;
+}
+.bb-product-info .product__title h1 {
+  margin-bottom: .35rem;
+  text-wrap: balance;
+}
+.bb-product-info .bb-plant-name {
+  margin-top: .7rem;
+  color: #42624e;
+}
+.bb-product-info .product__description {
+  max-width: 65ch;
+}
+.bb-product-info .product-form__submit {
+  min-height: 5.2rem;
+  font-weight: 650;
+  letter-spacing: .035em;
+}
+.bb-product-info .product-form__input--pill input[type=radio] + label {
+  min-height: 4.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.bb-product-info .product-form__input--pill legend {
+  font-weight: 600;
+  margin-bottom: .7rem;
+}
+.bb-order-facts {
+  margin-bottom: 1.2rem;
+  padding: 1.2rem 1.5rem;
+  background: var(--bb-product-tint);
+  border-radius: .7rem;
+  color: var(--bb-product-text);
+}
+.bb-order-facts p {
+  font-size: 1.35rem;
+  line-height: 1.45;
+  margin: .4rem 0 0;
+}
+.bb-order-facts p.bb-order-status {
+  margin: 0;
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  column-gap: .7rem;
+}
+.bb-order-status__dot {
+  display: inline-block;
+  flex: 0 0 .65rem;
+  height: .65rem;
+  border-radius: 50%;
+  background: #507a51;
+}
+.bb-order-status--unavailable .bb-order-status__dot {
+  background: #885036;
+}
+.bb-product-help {
+  margin: 1.3rem 0;
+  border-block: 1px solid var(--bb-product-edge);
+}
+.bb-product-help summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 4.6rem;
+  gap: 1rem;
+  padding: .8rem 0;
+  font-weight: 650;
+}
+.bb-product-help summary .icon-caret {
+  position: static;
+  flex: 0 0 1rem;
+  height: auto;
+}
+.bb-product-help[open] summary .icon-caret {
+  transform: rotate(180deg);
+}
+.bb-product-help__inner {
+  padding: 0 0 1.1rem;
+  font-size: 1.4rem;
+}
+.bb-product-help__inner ul {
+  padding-inline-start: 1.6rem;
+}
+.bb-product-help__inner ul:empty {
+  display: none;
+}
+.bb-product-help__inner a {
+  color: inherit;
+  text-underline-offset: .22em;
+}
+.bb-plant-details {
+  margin-block: 2.25rem;
+  padding: clamp(1.4rem, 3vw, 2.3rem);
+  border: 1px solid var(--bb-product-edge);
+  color: var(--bb-product-text);
+  border-radius: .8rem;
+}
+.bb-plant-details__eyebrow {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: .11em;
+  margin: 0 0 .4rem;
+  color: #466350;
+}
+.bb-plant-details h2 {
+  margin: 0 0 1.3rem;
+  font-size: 2.2rem;
+}
+.bb-plant-details dl div {
+  padding-block: .65rem;
+}
+.bb-plant-details dt {
+  font-weight: 600;
+}
+.bb-plant-details__calendar, .bb-plant-details__care {
+  margin-top: 1.3rem;
+}
+.bb-plant-details__calendar .bb-months {
+  margin-bottom: 1.2rem;
+}
+.bb-plant-details__calendar .bb-months .bb-in-season {
+  color: #183925;
+  border-color: #5e8565;
+}
+.bb-plant-details__care > *:last-child {
+  margin-bottom: 0;
+}
+.product__media-list .product__media-item {
+  border-radius: .8rem;
+  overflow: hidden;
+}
+@media(max-width: 749px) {
+  .bb-product-info .product__title h1 {
+    margin-top: .5rem;
+  }
+  .bb-product-info .bb-sticky .button {
+    min-height: 4.7rem;
+    white-space: normal;
+  }
+  .bb-product-info .bb-sticky {
+    z-index: 5;
+  }
+}

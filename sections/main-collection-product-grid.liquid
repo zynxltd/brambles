@@ -1,4 +1,5 @@
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
+{{ 'bb-browse.css' | asset_url | stylesheet_tag }}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 
@@ -36,10 +37,21 @@
   }
 {%- endstyle -%}
 
-<div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
-  {%- paginate collection.products by section.settings.products_per_page -%}
+{%- liquid
+  assign products_per_page = section.settings.products_per_page | default: 16
+  assign filtering = section.settings.enable_filtering
+  assign filter_type = section.settings.filter_type | default: 'vertical'
+  if collection.filters == empty
+    assign filtering = false
+    if filter_type == 'vertical'
+      assign filter_type = 'horizontal'
+    endif
+  endif
+-%}
+<div class="bb-browse-surface bb-browse-results section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme | default: 'scheme-1' }}">
+  {%- paginate collection.products by products_per_page -%}
     {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
-    {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
+    {%- if section.settings.enable_sorting and filter_type == 'vertical' -%}
       <facet-filters-form class="facets facets-vertical-sort page-width small-hide">
         <form class="facets-vertical-form" id="FacetSortForm">
           <div class="facet-filters sorting caption">
@@ -97,21 +109,21 @@
       </facet-filters-form>
     {%- endif -%}
 
-    <div class="{% if section.settings.filter_type == 'vertical' %} facets-vertical page-width{% endif %}">
+    <div class="{% if filter_type == 'vertical' %} facets-vertical page-width{% endif %}">
       {{ 'component-facets.css' | asset_url | stylesheet_tag }}
       <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
-      {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+      {%- if filtering or section.settings.enable_sorting -%}
         <aside
-          aria-labelledby="verticalTitle"
-          class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
+          aria-label="Filter and sort products"
+          class="facets-wrapper{% unless filtering %} facets-wrapper--no-filters{% endunless %}{% if filter_type != 'vertical' %} page-width{% endif %}"
           id="main-collection-filters"
           data-id="{{ section.id }}"
         >
           {% render 'facets',
             results: collection,
-            enable_filtering: section.settings.enable_filtering,
+            enable_filtering: filtering,
             enable_sorting: section.settings.enable_sorting,
-            filter_type: section.settings.filter_type,
+            filter_type: filter_type,
             paginate: paginate
           %}
         </aside>
@@ -127,28 +139,37 @@
         {%- if collection.products.size == 0 -%}
           <div class="collection collection--empty page-width" id="product-grid" data-id="{{ section.id }}">
             <div class="loading-overlay gradient"></div>
-            <div class="title-wrapper center">
-              <h2 class="title title--primary">
-                {{ 'sections.collection_template.empty' | t -}}
-                <br>
-                {{
-                  'sections.collection_template.use_fewer_filters_html'
-                  | t: link: collection.url, class: 'underlined-link link'
-                }}
-              </h2>
-            </div>
+            {%- if collection.all_products_count > 0 -%}
+              {% render 'bb-browse-empty',
+                title: 'No plants match those filters',
+                copy: 'Try removing a filter or widening your choices to see more of this collection.',
+                primary_url: collection.url,
+                primary_label: 'Clear all filters',
+                secondary_url: routes.collections_url,
+                secondary_label: 'Browse collections'
+              %}
+            {%- else -%}
+              {% render 'bb-browse-empty',
+                title: 'No products to show here yet',
+                copy: 'Try another collection, or see everything that’s currently listed in the shop.',
+                primary_url: routes.collections_url,
+                primary_label: 'Browse collections',
+                secondary_url: routes.all_products_collection_url,
+                secondary_label: 'Shop all products'
+              %}
+            {%- endif -%}
           </div>
         {%- else -%}
           <div
-            class="collection{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
+            class="collection{% if filter_type != 'vertical' %} page-width{% endif %}"
           >
             <div class="loading-overlay gradient"></div>
             <ul
               id="product-grid"
               data-id="{{ section.id }}"
               class="
-                grid product-grid grid--{{ section.settings.columns_mobile }}-col-tablet-down
-                grid--{{ section.settings.columns_desktop }}-col-desktop
+                grid product-grid grid--{{ section.settings.columns_mobile | default: "2" }}-col-tablet-down
+                grid--{{ section.settings.columns_desktop | default: 4 }}-col-desktop
                 {% if section.settings.quick_add == 'bulk' %} collection-quick-add-bulk{% endif %}
               "
             >

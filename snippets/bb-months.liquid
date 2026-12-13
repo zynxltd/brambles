@@ -1,6 +1,24 @@
+{%- liquid
+  assign months = 'January,February,March,April,May,June,July,August,September,October,November,December' | split: ','
+  assign values = active | join: ',' | replace: ';', ',' | split: ','
+  capture marked_keys
+    for item in values
+      assign first_letters = item | strip | downcase | slice: 0, 3
+      if first_letters != blank
+        echo '|'
+        echo first_letters
+        echo '|'
+      endif
+    endfor
+  endcapture
+-%}
 <strong>{{ label | escape }}</strong>
 <ul class="bb-months list-unstyled" aria-label="{{ label | escape }}">
-  {% for month in months %}
-    <li{% if active contains month %} class="bb-in-season"{% endif %}>{{ month }}{% if active contains month %}<span class="visually-hidden">: in season</span>{% endif %}</li>
-  {% endfor %}
+  {%- for month in months -%}
+    {%- assign short = month | slice: 0, 3 -%}
+    {%- assign key = short | downcase | prepend: '|' | append: '|' -%}
+    <li{% if marked_keys contains key %} class="bb-in-season"{% endif %}>
+      <span aria-hidden="true">{{ short }}</span><span class="visually-hidden">{{ month }}{% if marked_keys contains key %}: in season{% else %}: not marked{% endif %}</span>
+    </li>
+  {%- endfor -%}
 </ul>

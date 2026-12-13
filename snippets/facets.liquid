@@ -23,8 +23,13 @@
   if results.url
     assign results_url = results.url
   else
-    assign terms = results.terms | escape
-    assign results_url = '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
+    assign terms = results.terms | url_encode
+    assign results_url = routes.search_url | append: '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
+    if results.types != blank
+      assign result_types = results.types | join: ','
+      assign encoded_result_types = result_types | url_encode
+      assign results_url = results_url | append: '&type=' | append: encoded_result_types
+    endif
   endif
 -%}
 
@@ -38,6 +43,7 @@
         {%- if results.terms -%}
           <input type="hidden" name="q" value="{{ results.terms | escape }}">
           <input name="options[prefix]" type="hidden" value="last">
+          {% if result_types != blank %}<input name="type" type="hidden" value="{{ result_types | escape }}">{% endif %}
         {%- endif -%}
 
         {% if enable_filtering %}
@@ -775,6 +781,7 @@
             {%- if results.terms -%}
               <input type="hidden" name="q" value="{{ results.terms | escape }}">
               <input name="options[prefix]" type="hidden" value="last">
+          {% if result_types != blank %}<input name="type" type="hidden" value="{{ result_types | escape }}">{% endif %}
             {%- endif -%}
           </div>
         </form>
@@ -864,6 +871,7 @@
         {%- if results.terms -%}
           <input type="hidden" name="q" value="{{ results.terms | escape }}">
           <input name="options[prefix]" type="hidden" value="last">
+          {% if result_types != blank %}<input name="type" type="hidden" value="{{ result_types | escape }}">{% endif %}
         {%- endif -%}
       </form>
     </facet-filters-form>

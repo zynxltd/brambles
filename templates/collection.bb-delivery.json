@@ -1,0 +1,81 @@
+{
+  "sections": {
+    "content": {
+      "type": "bb-content",
+      "settings": {
+        "kind": "general",
+        "eyebrow": "HELP WITH YOUR ORDER",
+        "heading": "Delivery & dispatch",
+        "description": "<p>Check when your plants are expected to leave us, where to find delivery charges and what to do if you’re waiting for an order.</p>",
+        "color_scheme": "scheme-2",
+        "primary_label": "View the delivery policy",
+        "primary_target": "shipping-policy",
+        "secondary_label": "Ask about an order",
+        "secondary_target": "contact",
+        "cards_heading": "What to check",
+        "help_strip": true
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "title": "Dispatch when ready",
+            "copy": "<p>Some plants are seasonal or available to pre-order. Check whether your selected pack or variant displays an estimated dispatch date.</p>",
+            "target": "all",
+            "label": "Browse plants"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "title": "Delivery to your address",
+            "copy": "<p>Enter your address at checkout to see the available delivery options and charges for your basket.</p>",
+            "target": "shipping-policy",
+            "label": "Delivery policy"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "title": "Already ordered?",
+            "copy": "<p>Use your order confirmation and any dispatch email to check the latest information. If you need help, include your order number.</p>",
+            "target": "contact",
+            "label": "Get order help"
+          }
+        },
+        "faq-1": {
+          "type": "question",
+          "settings": {
+            "question": "Is estimated dispatch the same as delivery?",
+            "answer": "<p>No. Dispatch is when an item is expected to leave for delivery. The arrival date depends on the delivery service and destination.</p>"
+          }
+        },
+        "faq-2": {
+          "type": "question",
+          "settings": {
+            "question": "What if my basket has different dispatch dates?",
+            "answer": "<p>Check the estimates listed for each item and any details in the order confirmation. Don’t assume that all items will arrive at once.</p>"
+          }
+        },
+        "faq-3": {
+          "type": "question",
+          "settings": {
+            "question": "Where do I see the delivery cost?",
+            "answer": "<p>Checkout shows the available rates after you enter your delivery address.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "faq-1",
+        "faq-2",
+        "faq-3"
+      ]
+    }
+  },
+  "order": [
+    "content"
+  ]
+}

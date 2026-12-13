@@ -1,7 +1,7 @@
 {%- liquid
   assign later = 0
   for item in cart.items
-    if item.variant.metafields.garden.dispatch_window.value != blank
+    if item.variant.metafields.garden.dispatch_window.value != blank or item.variant.metafields.custom.dispatch_window.value != blank
       assign later = later | plus: 1
     endif
   endfor

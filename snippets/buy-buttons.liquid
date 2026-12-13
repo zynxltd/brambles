@@ -18,6 +18,10 @@
         assign gift_card_recipient_feature_active = true
       endif
 
+      assign preorder = product.selected_or_first_available_variant.metafields.garden.preorder.value
+      if preorder == nil
+        assign preorder = product.selected_or_first_available_variant.metafields.custom.preorder.value
+      endif
       assign show_dynamic_checkout = false
       if block.settings.show_dynamic_checkout and gift_card_recipient_feature_active == false
         assign show_dynamic_checkout = true
@@ -87,7 +91,7 @@
                 {{ 'products.product.unavailable' | t }}
               {%- elsif product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
                 {{ 'products.product.sold_out' | t }}
-              {%- elsif product.selected_or_first_available_variant.metafields.garden.preorder.value == true -%}
+              {%- elsif preorder == true -%}
                 Pre-order
               {%- else -%}
                 {{ 'products.product.add_to_cart' | t }}

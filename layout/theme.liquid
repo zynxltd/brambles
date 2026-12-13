@@ -304,7 +304,12 @@
     {% sections 'header-group' %}
 
     <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
-      {% if request.page_type == 'product' or request.page_type == 'collection' or request.page_type == 'search' %}{% render 'bb-breadcrumbs' %}{% endif %}
+      {%- assign bb_page_view = template.suffix | slice: 0, 3 -%}
+      {% if request.page_type == 'product' or request.page_type == 'search' %}
+        {% render 'bb-breadcrumbs' %}
+      {% elsif request.page_type == 'collection' and bb_page_view != 'bb-' %}
+        {% render 'bb-breadcrumbs' %}
+      {% endif %}
       {{ content_for_layout }}
     </main>
 

@@ -1,0 +1,41 @@
+{%- liquid
+  assign photo = section.settings.demo_photo | default: 'perennials'
+  assign photo_asset = 'bb-' | append: photo | append: '.webp'
+-%}
+{% capture page_url %}{% render 'bb-content-url', handle: section.settings.page_handle %}{% endcapture %}
+<section class="page-width bb-editorial" aria-labelledby="bb-editorial-{{ section.id }}">
+  <div class="bb-editorial__surface color-{{ section.settings.color_scheme | default: 'scheme-2' }}">
+    <div class="bb-editorial__media">
+      {% if section.settings.image != blank %}
+        {{ section.settings.image | image_url: width: 1200 | image_tag: widths: '360,600,900,1200', sizes: '(min-width: 750px) 55vw, 94vw', loading: 'lazy' }}
+      {% else %}
+        <img src="{{ photo_asset | asset_url }}" width="600" height="400" alt="" loading="lazy">
+      {% endif %}
+    </div>
+    <div class="bb-editorial__text">
+      {% if section.settings.kicker != blank %}<p class="bb-kicker">{{ section.settings.kicker | escape }}</p>{% endif %}
+      <h2 id="bb-editorial-{{ section.id }}">{{ section.settings.title | escape }}</h2>
+      <div class="rte">{{ section.settings.copy }}</div>
+      {% if section.settings.button != blank %}
+        <a class="button" href="{{ section.settings.link | default: page_url | strip }}">{{ section.settings.button | escape }}</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Garden editorial feature",
+  "settings": [
+    {"type":"color_scheme","id":"color_scheme","label":"Colour scheme","default":"scheme-2"},
+    {"type":"image_picker","id":"image","label":"Photo"},
+    {"type":"select","id":"demo_photo","label":"Fallback photo","default":"perennials","options":[{"value":"bulbs","label":"Tulips"},{"value":"perennials","label":"Perennial border"},{"value":"edibles","label":"Strawberries"},{"value":"shrubs","label":"Hydrangeas"}]},
+    {"type":"text","id":"kicker","label":"Eyebrow","default":"THE PLANTING EDIT"},
+    {"type":"text","id":"title","label":"Heading","default":"Build a border that keeps giving"},
+    {"type":"richtext","id":"copy","label":"Copy","default":"<p>Start with a few reliable plants, repeat them along the border and layer in bulbs for early colour. Pick one sunny or shady spot and plan around it.</p>"},
+    {"type":"text","id":"button","label":"Button label","default":"Explore growing guides"},
+    {"type":"select","id":"page_handle","label":"Fallback page","default":"guides","options":[{"value":"guides","label":"Guides"},{"value":"seasonal","label":"Seasonal"},{"value":"club","label":"Club"},{"value":"offers","label":"Offers"}]},
+    {"type":"url","id":"link","label":"Button link override"}
+  ],
+  "presets":[{"name":"Garden editorial feature"}]
+}
+{% endschema %}

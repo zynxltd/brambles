@@ -1,0 +1,29 @@
+{%- liquid
+  assign effective_types = search.types | join: ','
+  assign encoded_term = search.terms | url_encode
+  assign scope_base = routes.search_url | append: '?q=' | append: encoded_term | append: '&options%5Bprefix%5D=last'
+  assign scopes = 'all:Everything,product:Plants & products,article:Garden guides,page:Information pages' | split: ','
+-%}
+<nav class="bb-search-tabs" aria-label="Search result type">
+  {%- for option in scopes -%}
+    {%- liquid
+      assign keys = option | split: ':'
+      assign option_value = keys.first
+      assign option_label = keys.last
+      assign scope_url = scope_base
+      assign current = false
+      if option_value == 'all'
+        assign scope_url = scope_url | append: '&type=product%2Carticle%2Cpage'
+        unless search.types.size == 1
+          assign current = true
+        endunless
+      else
+        assign scope_url = scope_url | append: '&type=' | append: option_value
+        if effective_types == option_value
+          assign current = true
+        endif
+      endif
+    -%}
+    <a href="{{ scope_url | escape }}"{% if current %} aria-current="page"{% endif %}>{{ option_label | escape }}</a>
+  {%- endfor -%}
+</nav>

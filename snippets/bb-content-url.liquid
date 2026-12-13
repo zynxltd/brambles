@@ -1,0 +1,16 @@
+{%- liquid
+  assign content_handles = 'about,offers,club,delivery,guarantee,guides,faq,contact,seasonal' | split: ','
+  assign content_handle = handle | handleize
+  assign content_page = pages[content_handle]
+  if content_page != blank and content_page.url != blank
+    if content_handles contains content_handle and content_page.template_suffix == blank
+      echo content_page.url | append: '?view=' | append: content_handle
+    else
+      echo content_page.url
+    endif
+  elsif content_handles contains content_handle
+    echo routes.all_products_collection_url | append: '?view=bb-' | append: content_handle
+  else
+    echo routes.root_url
+  endif
+-%}

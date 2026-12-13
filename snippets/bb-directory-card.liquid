@@ -1,0 +1,38 @@
+{%- liquid
+  assign description = collection.description | strip_html | strip
+  assign ratio = 1.333
+  if image_ratio == 'square'
+    assign ratio = 1
+  elsif image_ratio == 'portrait'
+    assign ratio = 0.8
+  endif
+  assign cover = collection.featured_image
+-%}
+<a class="bb-directory-card" href="{{ collection.url }}" style="--bb-collection-ratio: {{ ratio }};">
+  <div class="bb-directory-card__media" aria-hidden="true">
+    {% if cover != blank %}
+      {{
+        cover
+        | image_url: width: 900
+        | image_tag:
+          widths: '240,360,480,640,900',
+          sizes: '(min-width: 1400px) 420px, (min-width: 750px) 33vw, 48vw',
+          loading: 'lazy',
+          alt: ''
+      }}
+    {% else %}
+      <svg viewBox="0 0 80 80" width="56" height="56" fill="none" stroke="#496453" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+        <path d="M40 68V35m0 12c0-13 10-23 23-23 0 13-10 23-23 23Zm0-9C40 24 30 16 18 16c0 12 10 22 22 22Zm0 22c-3-9-10-13-19-13 2 8 10 14 19 13Zm0-3c4-7 11-11 19-10-3 7-11 12-19 10Z"/>
+        <path d="M18 68h44M59 12v10m-5-5h10"/>
+      </svg>
+    {% endif %}
+  </div>
+  <div class="bb-directory-card__body">
+    <h2 class="h3">{{ collection.title | escape }}</h2>
+    {% if description != blank %}<p>{{ description | truncatewords: 14 | escape }}</p>{% endif %}
+    <span class="bb-directory-card__action">
+      Explore collection
+      <span class="icon-wrap" aria-hidden="true">{{ 'icon-arrow.svg' | inline_asset_content }}</span>
+    </span>
+  </div>
+</a>

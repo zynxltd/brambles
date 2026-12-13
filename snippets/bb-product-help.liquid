@@ -1,0 +1,21 @@
+{%- assign delivery_policy = shop.shipping_policy -%}
+{%- assign return_policy = shop.refund_policy -%}
+{%- assign help_page = block.settings.help_page -%}
+{%- if delivery_policy.body != blank or return_policy.body != blank or help_page != blank or block.settings.delivery_note != blank -%}
+  <details class="bb-product-help" {{ block.shopify_attributes }}>
+    <summary>
+      <span>{{ block.settings.heading | default: 'Delivery & returns' | escape }}</span>
+      {{- 'icon-caret.svg' | inline_asset_content -}}
+    </summary>
+    <div class="bb-product-help__inner">
+      {%- if block.settings.delivery_note != blank -%}
+        <div class="rte">{{ block.settings.delivery_note }}</div>
+      {%- endif -%}
+      <ul>
+        {% if delivery_policy.body != blank %}<li><a href="{{ delivery_policy.url }}">Read our delivery policy</a></li>{% endif %}
+        {% if return_policy.body != blank %}<li><a href="{{ return_policy.url }}">Read our returns policy</a></li>{% endif %}
+        {% if help_page != blank %}<li><a href="{{ help_page.url }}">{{ help_page.title | escape }}</a></li>{% endif %}
+      </ul>
+    </div>
+  </details>
+{%- endif -%}

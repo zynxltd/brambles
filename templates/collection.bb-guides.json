@@ -1,0 +1,81 @@
+{
+  "sections": {
+    "content": {
+      "type": "bb-content",
+      "settings": {
+        "kind": "general",
+        "eyebrow": "PRACTICAL GARDENING",
+        "heading": "The growing guide",
+        "description": "<p>Get started with practical advice for planting bulbs, choosing plants for a border and looking after containers.</p>",
+        "color_scheme": "scheme-2",
+        "primary_label": "Find plants",
+        "primary_target": "all",
+        "secondary_label": "Explore collections",
+        "secondary_target": "collections",
+        "cards_heading": "Start with one project",
+        "help_strip": true
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "title": "Plan a bulb display",
+            "copy": "<p>Choose bulbs suited to your light and soil. Check the variety’s planting season, spacing and depth before planting. For containers, make sure excess water can drain.</p>",
+            "target": "none",
+            "kicker": "FLOWER BULBS"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "title": "Build a perennial border",
+            "copy": "<p>Note where the sun falls during the day, then compare each plant’s mature height and spread. Combine plants with different flowering months to extend the display.</p>",
+            "target": "none",
+            "kicker": "BORDERS"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "title": "Grow in pots",
+            "copy": "<p>Choose a container large enough for the mature plant. Make sure it has drainage, use a suitable growing medium and check moisture regularly in dry or warm weather.</p>",
+            "target": "none",
+            "kicker": "CONTAINERS"
+          }
+        },
+        "faq-1": {
+          "type": "question",
+          "settings": {
+            "question": "How do I know when a plant flowers?",
+            "answer": "<p>Use the product’s flowering calendar when available. Local weather, growing conditions and the age of the plant can affect timing.</p>"
+          }
+        },
+        "faq-2": {
+          "type": "question",
+          "settings": {
+            "question": "How far apart should I plant?",
+            "answer": "<p>Follow variety-specific spacing if the product gives it. Otherwise use mature spread as a starting point and allow for access and air circulation.</p>"
+          }
+        },
+        "faq-3": {
+          "type": "question",
+          "settings": {
+            "question": "Where can I find aftercare for a plant I ordered?",
+            "answer": "<p>Check the product’s planting and care section and any care notes supplied with the order.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "faq-1",
+        "faq-2",
+        "faq-3"
+      ]
+    }
+  },
+  "order": [
+    "content"
+  ]
+}

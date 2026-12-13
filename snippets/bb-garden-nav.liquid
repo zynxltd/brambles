@@ -1,0 +1,9 @@
+<bb-garden-navigation class="bb-nav">
+  <nav class="page-width bb-nav__desktop" aria-label="Shop categories">{% render 'bb-garden-nav-body' %}</nav>
+  <nav class="page-width bb-nav__mobile" aria-label="Shop categories">
+    <details class="bb-nav__mobile-menu">
+      <summary><span class="bb-nav__menu-label">{{ 'icon-hamburger.svg' | inline_asset_content }} Shop by category</span>{{ 'icon-caret.svg' | inline_asset_content }}</summary>
+      {% render 'bb-garden-nav-body' %}
+    </details>
+  </nav>
+</bb-garden-navigation>

@@ -46,15 +46,23 @@
             "products_per_page": 2,
             "enable_quick_add": true
           }
+        },
+        "help": {
+          "type": "bb_product_help"
+        },
+        "rating": {
+          "type": "rating"
         }
       },
       "block_order": [
         "title",
+        "rating",
         "price",
         "sku",
         "variant_picker",
         "quantity_selector",
         "buy_buttons",
+        "help",
         "description",
         "garden",
         "complementary"

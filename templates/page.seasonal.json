@@ -1,24 +1,57 @@
 {
   "sections": {
-    "hero": {
-      "type": "bb-hero",
+    "content": {
+      "type": "bb-content",
       "settings": {
-        "title": "Good things to grow this season",
-        "kicker": "THE SEASONAL EDIT",
-        "copy": "<p>Discover new planting ideas for pots, beds and borders.</p>",
-        "primary": "Shop the edit",
-        "secondary": "",
+        "kind": "general",
+        "eyebrow": "GROW SOMETHING THIS SEASON",
+        "heading": "The seasonal garden edit",
+        "description": "<p>Planning a border, refreshing your patio or looking ahead to your next display? Start with your space and check planting dates before ordering.</p>",
         "color_scheme": "scheme-2",
-        "title_is_h1": true
-      }
-    },
-    "main": {
-      "type": "bb-page-copy",
-      "settings": {}
+        "primary_label": "Shop all plants",
+        "primary_target": "all",
+        "secondary_label": "Read planting guides",
+        "secondary_target": "guides",
+        "cards_heading": "Choose a project",
+        "help_strip": true
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "title": "Plan colour by month",
+            "copy": "<p>Check flowering times and mix varieties with different seasons of interest.</p>",
+            "target": "guides",
+            "label": "Read the growing guide"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "title": "Refresh a small space",
+            "copy": "<p>Use containers when space is tight. Compare mature sizes before making your shortlist.</p>",
+            "target": "collections",
+            "label": "Explore collections"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "title": "Check seasonal arrivals",
+            "copy": "<p>Some lines are available before dispatch. Read the estimate for the selected variant.</p>",
+            "target": "delivery",
+            "label": "Learn about dispatch"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
     }
   },
   "order": [
-    "hero",
-    "main"
+    "content"
   ]
 }

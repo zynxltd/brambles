@@ -1,0 +1,47 @@
+{
+  "sections": {
+    "content": {
+      "type": "bb-content",
+      "settings": {
+        "kind": "general",
+        "eyebrow": "FOR GARDEN LOVERS",
+        "heading": "The Garden Club",
+        "description": "<p>Find out how to check existing membership or ask about joining. If a membership is available, its current terms will be shown before you commit.</p>",
+        "color_scheme": "scheme-2",
+        "primary_label": "Sign in to your account",
+        "primary_target": "account",
+        "secondary_label": "Ask about the club",
+        "secondary_target": "contact",
+        "cards_heading": "Garden Club information",
+        "help_strip": true
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "title": "Check an existing membership",
+            "copy": "<p>Sign in with the email you used when joining. If your membership isn’t shown, contact us with the order number if you have one.</p>",
+            "target": "account",
+            "label": "Find your account"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "title": "Thinking of joining?",
+            "copy": "<p>Contact us for current availability and terms. Nothing on this page creates or charges for membership.</p>",
+            "target": "contact",
+            "label": "Ask about membership"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2"
+      ]
+    }
+  },
+  "order": [
+    "content"
+  ]
+}

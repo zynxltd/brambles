@@ -1,0 +1,26 @@
+{%- assign groups = 'Plants|plants|Perennials~perennials~perennial,Shrubs~shrubs~shrub,Climbers~climbers~climber,Grasses~ornamental-grasses~grass;Flower bulbs|bulbs|Tulips~tulips~tulip,Alliums~alliums~allium,Dahlias~dahlias~dahlia,Planting combinations~planting-combinations~combination;Grow your own|edibles|Strawberries~strawberries~strawberry,Fruit~fruit~fruit,Vegetables~vegetables~vegetable;Garden essentials|garden-essentials|Pots & planters~pots-and-planters~planter,Plant care~plant-care~plant care;Shop by garden|all|Sunny spots~plants-for-sun~tag:full-sun,Shady spots~plants-for-shade~tag:shade,Container gardens~plants-for-pots~tag:pots,Wildlife-friendly~plants-for-wildlife~tag:wildlife' | split: ';' -%}
+<ul class="bb-nav__items list-unstyled">
+  {% for row in groups %}
+    {% assign group = row | split: '|' %}
+    {% assign entries = group[2] | split: ',' %}
+    {% capture all_url %}{% render 'bb-catalog-url', handle: group[1], search: group[0] %}{% endcapture %}
+    <li class="bb-nav__item">
+      <details class="bb-nav__group">
+        <summary>{{ group[0] | escape }} {{ 'icon-caret.svg' | inline_asset_content }}</summary>
+        <ul class="bb-nav__submenu list-unstyled">
+          <li><a href="{{ all_url | strip }}">View all {{ group[0] | downcase | escape }}</a></li>
+          {% for entry in entries %}
+            {% assign link = entry | split: '~' %}
+            {% capture url %}{% render 'bb-catalog-url', handle: link[1], search: link[2] %}{% endcapture %}
+            <li><a href="{{ url | strip }}">{{ link[0] | escape }}</a></li>
+          {% endfor %}
+        </ul>
+      </details>
+    </li>
+  {% endfor %}
+  <li class="bb-nav__item"><a href="{% render 'bb-catalog-url', handle: 'new' %}">New arrivals</a></li>
+  {% capture offer_url %}{% render 'bb-content-url', handle: 'offers' %}{% endcapture %}
+  <li class="bb-nav__item"><a href="{{ offer_url | strip | default: routes.all_products_collection_url }}" class="bb-nav__offers">Offers</a></li>
+  {% capture guide_url %}{% render 'bb-content-url', handle: 'guides' %}{% endcapture %}
+  <li class="bb-nav__item"><a href="{{ guide_url | strip | default: routes.collections_url }}">Growing guides</a></li>
+</ul>

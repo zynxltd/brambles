@@ -1,0 +1,57 @@
+{
+  "sections": {
+    "content": {
+      "type": "bb-content",
+      "settings": {
+        "kind": "general",
+        "eyebrow": "THOUGHTFUL GARDENING",
+        "heading": "About Bramble & Bloom",
+        "description": "<p>An online garden shop for people who want to make more of the space they have. Start with a pot by the door, a well-loved border or a whole new patch.</p>",
+        "color_scheme": "scheme-2",
+        "primary_label": "Explore collections",
+        "primary_target": "collections",
+        "secondary_label": "Read our growing guides",
+        "secondary_target": "guides",
+        "cards_heading": "A garden that feels like yours",
+        "help_strip": true
+      },
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "title": "Find the right fit",
+            "copy": "<p>Start with your space: sun, shade, container or border. Then look for plants that suit it.</p>",
+            "target": "all",
+            "label": "Browse plants"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "title": "Plan before you plant",
+            "copy": "<p>Use the growing guides for ideas on layout, colour and choosing plants that suit your conditions.</p>",
+            "target": "guides",
+            "label": "Read the guides"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "title": "Ask a question",
+            "copy": "<p>If you’re unsure about a listing or an existing order, tell us what you need and we’ll look into it.</p>",
+            "target": "contact",
+            "label": "Contact us"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    }
+  },
+  "order": [
+    "content"
+  ]
+}

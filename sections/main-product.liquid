@@ -1,6 +1,6 @@
 <product-info
   id="MainProduct-{{ section.id }}"
-  class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}"
+  class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme | default: "scheme-1" }}"
   data-section="{{ section.id }}"
   data-product-id="{{ product.id }}"
   data-update-url="true"
@@ -10,6 +10,7 @@
   {% endif %}
 >
   {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
+  {{ 'bb-product.css' | asset_url | stylesheet_tag }}
   {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
   {{ 'component-price.css' | asset_url | stylesheet_tag }}
   {{ 'component-slider.css' | asset_url | stylesheet_tag }}
@@ -76,12 +77,14 @@
   <div class="page-width">
     <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
       <div class="grid__item product__media-wrapper">
-        {% render 'product-media-gallery', variant_images: variant_images %}
+        {% if product.media.size > 0 %}
+          {% render 'product-media-gallery', variant_images: variant_images %}
+        {% endif %}
       </div>
       <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
         <section
           id="ProductInfo-{{ section.id }}"
-          class="product__info-container{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}"
+          class="product__info-container bb-product-info{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}"
         >
           {%- assign product_form_id = 'product-form-' | append: section.id -%}
 
@@ -99,7 +102,8 @@
               {%- when 'title' -%}
                 <div class="product__title" {{ block.shopify_attributes }}>
                   <h1>{{ product.title | escape }}</h1>
-                  {% if product.metafields.garden.botanical_name.value != blank %}<i class="bb-plant-name">{{ product.metafields.garden.botanical_name.value | escape }}</i>{% endif %}
+                  {%- assign botanical = product.metafields.garden.botanical_name.value | default: product.metafields.custom.botanical_name.value -%}
+                  {% if botanical != blank %}<p class="bb-plant-name">{{ botanical | escape }}</p>{% endif %}
                   <a href="{{ product.url }}" class="product__title">
                     <h2 class="h1">
                       {{ product.title | escape }}
@@ -479,12 +483,13 @@
               {%- when 'variant_picker' -%}
                 {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
               {%- when 'bb_plant_info' -%}
-                {% render 'bb-plant-details', product: product, block: block %}
+                {% render 'bb-plant-details', product: product, block: block, section: section %}
+              {%- when 'bb_product_help' -%}
+                {% render 'bb-product-help', block: block %}
               {%- when 'buy_buttons' -%}
-                <div id="BBDispatch-{{ section.id }}" aria-live="polite">
-                  {% render 'bb-dispatch', variant: product.selected_or_first_available_variant %}
+                <div id="BBDispatch-{{ section.id }}" aria-live="polite" aria-atomic="true">
+                  {% render 'bb-product-order', product: product %}
                 </div>
-                {% if shop.shipping_policy.url != blank %}<a class="link bb-plant-note" href="{{ shop.shipping_policy.url }}">Delivery information</a>{% endif %}
                 {% unless product.has_only_default_variant %}
                   <noscript><p><strong>Choose a pack or size:</strong>
                     {% for variant in product.variants limit: 50 %}
@@ -499,8 +504,8 @@
                   section_id: section.id,
                   show_pickup_availability: true
                 -%}
-                {% if settings.bb_sticky_buy and product.gift_card? == false %}
-                  <bb-sticky-buy class="bb-sticky" hidden>
+                {% if settings.bb_sticky_buy != false and product.gift_card? == false %}
+                  <bb-sticky-buy class="bb-sticky" aria-label="Quick purchase" hidden>
                     <span id="BBStickyPrice-{{ section.id }}" class="bb-sticky__price">{{ product.selected_or_first_available_variant.price | money }}</span>
                     <button class="button" type="button">{{ 'products.product.add_to_cart' | t }}</button>
                   </bb-sticky-buy>
@@ -766,6 +771,16 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "bb_product_help",
+      "name": "Delivery and returns",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Delivery & returns" },
+        { "type": "richtext", "id": "delivery_note", "label": "Delivery note" },
+        { "type": "page", "id": "help_page", "label": "Help page" }
+      ]
     },
     {
       "type": "bb_plant_info",

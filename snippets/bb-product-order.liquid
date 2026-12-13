@@ -1,0 +1,34 @@
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign garden = product.metafields.garden
+  assign custom_garden = product.metafields.custom
+  assign supplied = variant.metafields.garden.supplied_as.value | default: garden.supplied_as.value | default: custom_garden.supplied_as.value
+  assign pack = variant.metafields.garden.pack_size.value | default: garden.pot_size.value | default: custom_garden.pot_size.value
+  assign dispatch = variant.metafields.garden.dispatch_window.value | default: variant.metafields.custom.dispatch_window.value
+  assign preorder = variant.metafields.garden.preorder.value
+  if preorder == nil
+    assign preorder = variant.metafields.custom.preorder.value
+  endif
+-%}
+{%- if variant and product.gift_card? == false -%}
+  <div class="bb-order-facts">
+    <p class="bb-order-status{% unless variant.available %} bb-order-status--unavailable{% endunless %}">
+      <span class="bb-order-status__dot" aria-hidden="true"></span>
+      {%- if variant.available == false -%}
+        {{ 'products.product.sold_out' | t }}
+      {%- elsif preorder == true -%}
+        Available to pre-order
+      {%- else -%}
+        Available to order
+      {%- endif -%}
+    </p>
+    {%- if supplied != blank or pack != blank -%}
+      <p><strong>What you’ll receive:</strong>
+        {{ supplied | escape }}{% if supplied != blank and pack != blank %} · {% endif %}{{ pack | escape }}
+      </p>
+    {%- endif -%}
+    {%- if dispatch != blank and variant.available -%}
+      <p><strong>Estimated dispatch:</strong> {{ dispatch | escape }}</p>
+    {%- endif -%}
+  </div>
+{%- endif -%}

@@ -1,5 +1,6 @@
 {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
 {{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
+{{ 'bb-browse.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
   @media screen and (max-width: 749px) {
@@ -9,15 +10,16 @@
   }
 {%- endstyle -%}
 
-<div class="collection-hero{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %} color-{{ section.settings.color_scheme }} gradient">
+<div class="bb-browse-surface bb-collection-intro collection-hero{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %} color-{{ section.settings.color_scheme | default: "scheme-1" }} gradient">
   <div class="collection-hero__inner page-width {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
     <div class="collection-hero__text-wrapper">
+      <p class="bb-browse-kicker">Shop the garden</p>
       <h1 class="collection-hero__title">
         <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
         {{- collection.title | escape -}}
       </h1>
 
-      {%- if section.settings.show_collection_description -%}
+      {%- if section.settings.show_collection_description and collection.description != blank -%}
         <div class="collection-hero__description rte">{{ collection.description }}</div>
       {%- endif -%}
     </div>
@@ -35,7 +37,7 @@
             {{ collection.image | image_url }} {{ collection.image.width }}w
           "
           src="{{ collection.image | image_url: width: 750 }}"
-          sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px, (min-width: 750px) calc(50vw - 130px), calc(50vw - 55px)"
+          sizes="(min-width: 1400px) 550px, (min-width: 750px) 42vw, calc(100vw - 30px)"
           alt="{{ collection.image.alt | escape }}"
           width="{{ collection.image.width }}"
           height="{{ collection.image.height }}"
@@ -45,11 +47,21 @@
   </div>
 </div>
 
-{% if collection.metafields.garden.subcategories.value != blank %}
-  <nav class="bb-subcategories page-width" aria-label="Shop related categories">
-    {% for child in collection.metafields.garden.subcategories.value limit: 8 %}
-      <a class="button button--secondary" href="{{ child.url }}">{{ child.title | escape }}</a>
-    {% endfor %}
+{%- liquid
+  assign subcategories = collection.metafields.garden.subcategories.value
+  if subcategories == blank
+    assign subcategories = section.settings.related_collections
+  endif
+-%}
+{% if subcategories != blank %}
+  <nav class="bb-browse-surface bb-collection-subnav page-width" aria-label="Related collections">
+    <ul>
+      {% for child in subcategories limit: 10 %}
+        {% if child.url != blank and child.handle != collection.handle %}
+          <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+        {% endif %}
+      {% endfor %}
+    </ul>
   </nav>
 {% endif %}
 {% schema %}
@@ -57,6 +69,13 @@
   "name": "t:sections.main-collection-banner.name",
   "class": "section",
   "settings": [
+    {
+      "type": "collection_list",
+      "id": "related_collections",
+      "label": "Related collections",
+      "info": "Optional fallback when this collection has no garden.subcategories metafield.",
+      "limit": 10
+    },
     {
       "type": "paragraph",
       "content": "t:sections.main-collection-banner.settings.paragraph.content"
