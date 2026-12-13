@@ -21,10 +21,7 @@
           alt: ''
       }}
     {% else %}
-      <svg viewBox="0 0 80 80" width="56" height="56" fill="none" stroke="#496453" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-        <path d="M40 68V35m0 12c0-13 10-23 23-23 0 13-10 23-23 23Zm0-9C40 24 30 16 18 16c0 12 10 22 22 22Zm0 22c-3-9-10-13-19-13 2 8 10 14 19 13Zm0-3c4-7 11-11 19-10-3 7-11 12-19 10Z"/>
-        <path d="M18 68h44M59 12v10m-5-5h10"/>
-      </svg>
+      {% render 'bb-photo', key: collection.handle, label: collection.title %}
     {% endif %}
   </div>
   <div class="bb-directory-card__body">

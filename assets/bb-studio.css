@@ -1,0 +1,33 @@
+.bb-photo{display:block;width:100%;aspect-ratio:1;background-size:303% 303%;background-position:var(--crop);border-radius:inherit}
+.bb-directory-card__media:has(.bb-photo){aspect-ratio:1;overflow:hidden}
+.bb-pdp-photo{position:sticky;top:2rem;border-radius:18px}.bb-pdp-photo small{display:block;text-align:center;color:#546455}
+.nursery-bar,.nursery-facts{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.nursery-bar{justify-content:center;background:#f3f5eb;border-block:1px solid #e4e8db;gap:1.6rem}
+.nursery-bar button,.nursery-heart,.nursery-close{font:inherit;cursor:pointer;border:0;color:#163f30;background:transparent}
+.nursery-bar button{font-size:1.4rem;font-weight:600;min-height:42px}
+.nursery-bar button:hover{text-decoration:underline;text-underline-offset:4px}
+.nursery-facts span{background:#edf3e8;color:#335239;border-radius:6px;font-size:1.25rem;padding:4px 8px;line-height:1.45;letter-spacing:0}
+.nursery-tip{max-width:54ch;line-height:1.55}
+.card-information .nursery-facts{margin:8px 0}.card-information .nursery-facts span:nth-child(3){display:none}
+.product-card-wrapper .card__inner{position:relative;border-radius:14px;overflow:hidden}
+.product-card-wrapper .card__heading{font-size:clamp(1.65rem,1.5vw,2.15rem);letter-spacing:0;line-height:1.2}
+.product-card-wrapper .quick-add__submit{background:#174332;color:white;border-radius:40px;min-height:46px;letter-spacing:.025em}
+.product-card-wrapper .quick-add__submit:after,.product-card-wrapper .quick-add__submit:before{box-shadow:none}
+.product-card-wrapper .quick-add__submit:hover{background:#315c3d}
+.nursery-heart,.nursery-close{position:absolute;right:9px;top:9px;z-index:3;border-radius:50%;background:white;width:40px;height:40px;line-height:1;font-size:26px;box-shadow:0 2px 12px #132f271c;display:grid;place-items:center}
+.nursery-heart[aria-pressed=true]{color:#a63753}
+#nursery-dialog{width:min(940px,94vw);max-height:88dvh;border:none;border-radius:20px;padding:clamp(18px,4vw,44px);color:#193d2e;background:#fffefa;overscroll-behavior:contain}
+#nursery-dialog::backdrop{background:#0f291eb8}
+body:has(#nursery-dialog[open]){overflow:hidden}
+#nursery-dialog h2{margin:0 24px 18px 0}
+#nursery-controls:not([hidden]){display:flex;gap:10px;flex-wrap:wrap}
+#nursery-controls label{flex:1 1 150px;font-size:14px}
+#nursery-controls select{display:block;width:100%;font:inherit;background:white;padding:10px;border-radius:8px;border:1px solid #9cad9d;color:inherit}
+.nursery-grid{display:grid;gap:clamp(12px,2vw,25px);grid-template-columns:repeat(4,1fr)}
+.nursery-grid article{position:relative;min-width:0}
+.nursery-grid a{color:#183d2f;text-decoration:none;display:block;line-height:1.4;margin-bottom:8px}
+.nursery-grid strong{display:block;margin-top:10px}.nursery-grid a:hover strong{text-decoration:underline}
+.nursery-grid img,.nursery-grid .bb-photo{width:100%;aspect-ratio:1;height:auto;object-fit:cover;border-radius:12px}
+#nursery-recent{padding:24px 0 48px;border-top:1px solid #d9dfd3}
+@media(max-width:749px){.nursery-grid{grid-template-columns:repeat(2,1fr)}.nursery-grid .nursery-facts,.card-information .nursery-facts span+span{display:none}.nursery-heart{top:5px;right:5px}.nursery-bar{gap:6px}.nursery-bar button{font-size:13px}.product-card-wrapper .quick-add__submit{font-size:14px;padding:0 5px}}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){.card__media .bb-photo{transition:transform .45s}.card:hover .bb-photo{transform:scale(1.045)}}

@@ -1,4 +1,4 @@
-{%- assign groups = 'Plants|plants|Perennials~perennials~perennial,Shrubs~shrubs~shrub,Climbers~climbers~climber,Grasses~ornamental-grasses~grass;Flower bulbs|bulbs|Tulips~tulips~tulip,Alliums~alliums~allium,Dahlias~dahlias~dahlia,Planting combinations~planting-combinations~combination;Grow your own|edibles|Strawberries~strawberries~strawberry,Fruit~fruit~fruit,Vegetables~vegetables~vegetable;Garden essentials|garden-essentials|Pots & planters~pots-and-planters~planter,Plant care~plant-care~plant care;Shop by garden|all|Sunny spots~plants-for-sun~tag:full-sun,Shady spots~plants-for-shade~tag:shade,Container gardens~plants-for-pots~tag:pots,Wildlife-friendly~plants-for-wildlife~tag:wildlife' | split: ';' -%}
+{%- assign groups = 'Plants|plants|Perennials~perennials,Shrubs~shrubs,Plants for pots~plants-for-pots;Flower bulbs|flower-bulbs|Apricot tulips~demo-apricot-cottage-tulip,Summer dahlias~demo-summer-border-dahlia;Grow your own|grow-your-own|Patio strawberries~demo-patio-strawberry;Garden essentials|garden-essentials|Cottage planter~demo-cottage-planter;Shop by garden|all|Sunny spots~plants-for-sun,Partial shade~plants-for-shade,Container gardens~plants-for-pots,Wildlife-friendly~plants-for-wildlife' | split: ';' -%}
 <ul class="bb-nav__items list-unstyled">
   {% for row in groups %}
     {% assign group = row | split: '|' %}
@@ -8,11 +8,11 @@
       <details class="bb-nav__group">
         <summary>{{ group[0] | escape }} {{ 'icon-caret.svg' | inline_asset_content }}</summary>
         <ul class="bb-nav__submenu list-unstyled">
-          <li><a href="{{ all_url | strip }}">View all {{ group[0] | downcase | escape }}</a></li>
+          <li><a href="{{ all_url | strip }}">{% if group[1] == "all" %}Shop all products{% else %}Explore {{ group[0] | escape }}{% endif %}</a></li>
           {% for entry in entries %}
             {% assign link = entry | split: '~' %}
             {% capture url %}{% render 'bb-catalog-url', handle: link[1], search: link[2] %}{% endcapture %}
-            <li><a href="{{ url | strip }}">{{ link[0] | escape }}</a></li>
+            <li><a href="{% if link[1] contains 'demo-' %}{{ routes.root_url }}products/{{ link[1] }}{% else %}{{ url | strip }}{% endif %}">{{ link[0] | escape }}</a></li>
           {% endfor %}
         </ul>
       </details>

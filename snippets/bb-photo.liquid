@@ -1,0 +1,22 @@
+{% liquid
+ assign xy = '50% 100%'
+ case key
+ when 'demo-apricot-cottage-tulip','flower-bulbs','offers'
+ assign xy = '0% 0%'
+ when 'demo-blush-hydrangea','shrubs','plants-for-shade'
+ assign xy = '50% 0%'
+ when 'demo-border-companion-mix','perennials'
+ assign xy = '100% 0%'
+ when 'demo-cottage-planter','garden-essentials'
+ assign xy = '0% 50%'
+ when 'demo-patio-strawberry','grow-your-own'
+ assign xy = '50% 50%'
+ when 'demo-summer-border-dahlia','plants-for-sun'
+ assign xy = '100% 50%'
+ when 'demo-woodland-salvia','plants-for-wildlife'
+ assign xy = '0% 100%'
+ when 'plants-for-pots'
+ assign xy = '100% 100%'
+ endcase
+%}
+<span class="bb-photo" style="--crop:{{ xy }};background-image:url({{ 'bb-nursery.webp' | asset_url }})" role="img" aria-label="{{ label | escape }} – illustrative image"></span>

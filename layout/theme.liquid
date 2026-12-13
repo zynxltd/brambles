@@ -290,7 +290,8 @@
     </script>
     {{ 'bb-garden.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'bb-garden.js' | asset_url }}" defer="defer"></script>
-  </head>
+  {{ 'bb-studio.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'bb-studio.js' | asset_url }}" defer></script></head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
@@ -311,6 +312,7 @@
         {% render 'bb-breadcrumbs' %}
       {% endif %}
       {{ content_for_layout }}
+      {% render 'bb-shelf' %}
     </main>
 
     {% sections 'footer-group' %}

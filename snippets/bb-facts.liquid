@@ -1,0 +1,20 @@
+{% liquid
+case item.handle
+when 'demo-apricot-cottage-tulip'
+assign tips = 'Sunny spot|Spring flowers|Pots or borders|Plant in autumn in free-draining soil. Let the leaves yellow naturally after the petals fall.'
+when 'demo-blush-hydrangea'
+assign tips = 'Partial shade|Summer flowers|Sheltered spot|Choose morning sun with shade in the afternoon. Mulch in spring and keep the soil evenly moist during dry spells.'
+when 'demo-patio-strawberry'
+assign tips = 'Full sun|Summer fruit|Patio pots|Set the crown level with the compost. Water at the base and pick berries once the whole fruit is red.'
+when 'demo-border-companion-mix'
+assign tips = 'Sunny borders|Mixed colour|Pollinator patch|Repeat small groups along a path for a natural rhythm. Leave a few seed heads standing for winter interest.'
+when 'demo-summer-border-dahlia'
+assign tips = 'Full sun|Summer to autumn|Cut flowers|Plant outside once frosts have passed. Remove spent blooms regularly to encourage fresh flowers.'
+when 'demo-woodland-salvia'
+assign tips = 'Full sun|Summer flowers|Bee favourite|Give salvia a free-draining spot near the front of a border. Trim spent spikes to encourage another flush.'
+when 'demo-cottage-planter'
+assign tips = 'Patio styling|Container garden|Small spaces|Check the drainage before planting. Group pots at different heights and keep the thirstiest plants within easy reach.'
+endcase
+assign facts = tips | split: '|'
+%}
+{% if tips != blank %}<div class="nursery-facts">{% for fact in facts limit:3 %}<span>{{ fact }}</span>{% endfor %}</div>{% unless compact %}<p class="nursery-tip">{{ facts.last }}</p>{% endunless %}{% endif %}

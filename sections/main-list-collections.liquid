@@ -26,7 +26,7 @@
   {%- paginate collections by page_size -%}
     <ul class="bb-directory-grid" role="list">
       {%- for collection in collections -%}
-        <li>
+        {% if collection.handle == 'frontpage' or collection.all_products_count == 0 %}{% continue %}{% endif %}<li>
           {% render 'bb-directory-card', collection: collection, image_ratio: section.settings.image_ratio %}
         </li>
       {%- else -%}

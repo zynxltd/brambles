@@ -1,0 +1,22 @@
+{% if request.page_type == 'index' or request.page_type == 'collection' or request.page_type == 'product' or request.page_type == 'search' or request.page_type == 'cart' %}
+<div class="page-width nursery" data-current="{{ product.handle }}">
+  <template id="nursery-stock">
+  {% for plant in collections.all.products limit: 24 %}
+  <article data-key="{{ plant.handle }}" data-location="{{ plant.url }}" data-price="{{ plant.price }}">
+  <a href="{{ plant.url }}">{{- '' -}}
+  {% if plant.featured_image %}{{ plant.featured_image | image_url: width: 480 | image_tag: loading: 'lazy' }}{% else %}{% render 'bb-photo', key: plant.handle, label: plant.title %}{% endif %}
+  <strong>{{ plant.title | escape }}</strong>
+  {% if plant.price_varies %}From {% endif %}{{ plant.price | money }}</a>
+  {% render 'bb-facts', item: plant, compact: true %}
+  </article>
+  {% endfor %}
+  </template>
+  <section hidden id="nursery-recent"><h2>Recently viewed</h2><div class="nursery-grid"></div></section>
+</div>
+<dialog id="nursery-dialog" aria-labelledby="nursery-title"><form method="dialog"><button aria-label="Close" class="nursery-close">×</button></form>
+<p class="bb-kicker">BRAMBLE & BLOOM</p><h2 id="nursery-title"></h2>
+<div id="nursery-controls" hidden><label>Where will it grow?<select id="nursery-space"><option value="all">Anywhere</option><option value="pots">In pots</option><option value="borders">In a border</option></select></label>
+<label>How much light?<select id="nursery-light"><option value="all">Any light</option><option value="sun">Full sun</option><option value="shade">Partial shade</option></select></label>
+<label>Budget per item<select id="nursery-budget"><option value="0">Any budget</option><option value="500">Under £5</option><option value="1000">Under £10</option><option value="2000">Under £20</option></select></label></div>
+<p id="nursery-count" aria-live="polite"></p><div class="nursery-grid"></div></dialog>
+{% endif %}

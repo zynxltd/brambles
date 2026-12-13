@@ -87,7 +87,7 @@
                     {% endif %}
                   >
                     <td class="cart-item__media">
-                      {% if item.image %}
+                      {% if item.image == blank and item.product.vendor == 'Bramble & Bloom Demo' %}<a href="{{ item.url }}" style="display:block;width:clamp(64px,12vw,110px)">{% render 'bb-photo', key: item.product.handle, label: item.title %}</a>{% elsif item.image %}
                         {% comment %} Leave empty space due to a:empty CSS display: none rule {% endcomment %}
                         <a href="{{ item.url }}" class="cart-item__link" aria-hidden="true" tabindex="-1"> </a>
                         <div class="cart-item__image-container gradient {% if item.parent_relationship.parent == null %}global-media-settings{% endif %}">

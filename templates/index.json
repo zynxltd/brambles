@@ -21,7 +21,7 @@
             "title": "Flower bulbs",
             "caption": "Seasonal colour",
             "demo_photo": "bulbs",
-            "collection": "bulbs"
+            "collection": "flower-bulbs"
           }
         },
         "perennials": {
@@ -36,10 +36,10 @@
         "edibles": {
           "type": "tile",
           "settings": {
-            "title": "Fruit & veg",
+            "title": "Grow your own",
             "caption": "Grow something delicious",
             "demo_photo": "edibles",
-            "collection": "edibles"
+            "collection": "grow-your-own"
           }
         },
         "shrubs": {
@@ -62,9 +62,9 @@
     "featured": {
       "type": "featured-collection",
       "settings": {
-        "title": "Find your next favourite",
+        "title": "In the nursery",
         "description": "<p>Browse plants for pots, borders and everything in between.</p>",
-        "collection": "bestsellers",
+        "collection": "plants",
         "products_to_show": 4,
         "columns_desktop": 4,
         "columns_mobile": "2",
@@ -183,8 +183,8 @@
         "planting": {
           "type": "link",
           "settings": {
-            "label": "Browse ready-made combinations",
-            "collection": "planting-combinations",
+            "label": "Shop perennial borders",
+            "collection": "perennials",
             "query": "planting combination"
           }
         }
